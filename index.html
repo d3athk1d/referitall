@@ -9,10 +9,10 @@
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Plus Jakarta Sans, Inter & Lora -->
+  <!-- Google Fonts: Montserrat (Regular 400 - ExtraBold 800) & Lora -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Tailwind Brand Configuration -->
   <script>
@@ -20,24 +20,25 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'sans-serif'],
+            sans: ['Montserrat', 'sans-serif'],
+            display: ['Montserrat', 'sans-serif'],
             serifLogo: ['Lora', 'Georgia', 'serif'],
           },
           colors: {
-            brandNavy: '#142143',
-            brandNavyDark: '#0D1730',
-            brandNavyLight: '#1E3163',
-            brandRed: '#E11D24',
-            brandRedHover: '#C4141B',
+            brandBlack: '#000000',
+            brandNavy: '#27376c',
+            brandNavyDark: '#192448',
+            brandNavyLight: '#34488a',
+            brandRed: '#ca242b',
+            brandRedHover: '#a81c22',
             brandBlue: '#3B82F6',
             surfaceGray: '#F4F6F9',
             bodySlate: '#334155',
           },
           boxShadow: {
-            'card-elevated': '0 14px 35px -8px rgba(20, 33, 67, 0.16)',
-            'navy-card': '0 18px 40px -10px rgba(13, 23, 48, 0.38)',
-            'red-cta': '0 8px 22px -4px rgba(225, 29, 36, 0.42)',
+            'card-elevated': '0 14px 35px -8px rgba(39, 55, 108, 0.16)',
+            'navy-card': '0 18px 40px -10px rgba(0, 0, 0, 0.38)',
+            'red-cta': '0 8px 22px -4px rgba(202, 36, 43, 0.42)',
           }
         }
       }
@@ -46,6 +47,8 @@
 
   <style>
     body {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
       background-color: #FFFFFF;
       color: #334155;
       overflow-x: hidden;
@@ -63,13 +66,13 @@
       border-radius: 4px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #142143;
+      background: #27376c;
     }
 
     /* Clean select arrow */
     select {
       appearance: none;
-      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23142143' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%2327376c' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
       background-position: right 0.75rem center;
       background-repeat: no-repeat;
       background-size: 1.2em 1.2em;
@@ -78,7 +81,7 @@
     /* Hero layered backdrop featuring Sameer's office photo on the right */
     .hero-banner-bg {
       background:
-        linear-gradient(95deg, rgba(13, 23, 48, 0.94) 0%, rgba(20, 33, 67, 0.84) 46%, rgba(20, 33, 67, 0.35) 100%),
+        linear-gradient(95deg, rgba(0, 0, 0, 0.92) 0%, rgba(39, 55, 108, 0.86) 46%, rgba(39, 55, 108, 0.35) 100%),
         url('sameer-bg.jpg'),
         url('sameer.jpg'),
         url('sameer.jpg.jpeg'),
@@ -87,10 +90,10 @@
       background-position: right 20%, right 20%, right 20%, right 20%, center;
     }
 
-    /* Commitment section backdrop with darkened navy overlay for crisp white text contrast */
+    /* Commitment section backdrop with darkened navy/black overlay for crisp white text contrast */
     .commitment-banner-bg {
       background:
-        linear-gradient(180deg, rgba(13, 23, 48, 0.93) 0%, rgba(20, 33, 67, 0.91) 50%, rgba(13, 23, 48, 0.95) 100%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.90) 0%, rgba(39, 55, 108, 0.92) 50%, rgba(0, 0, 0, 0.92) 100%),
         url('https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1920&q=80');
       background-size: cover;
       background-position: center;
@@ -100,8 +103,7 @@
 <body class="antialiased selection:bg-brandRed selection:text-white">
 
   <!-- ==================== 1. SPLIT TOP UTILITY HEADER BAR ==================== -->
-  <div class="w-full bg-brandNavy text-white text-xs sm:text-[13px] font-medium border-b border-brandNavyDark">
-    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-stretch">
+  <div class="w-full bg-brandNavy text-white text-xs sm:text-[13px] font-medium border-b border-brandBlack">
       
       <!-- Left Deep Navy Social Block -->
       <div class="bg-brandNavy px-4 sm:px-6 py-2 flex items-center justify-between lg:justify-start gap-2.5 lg:w-56 shrink-0">
@@ -170,41 +172,62 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20">
         
-        <!-- Custom 'Refer It all' Logo Lockup -->
+        <!-- Exact 'Refer It all' Logo Lockup (Supports uploaded logo.png with precision SVG fallback) -->
         <a href="#home" class="flex items-center gap-2.5 group focus:outline-none">
-          <!-- Metallic Glossy Globe + Stylized Navy 'R' & Red Swoop SVG Emblem -->
-          <div class="w-11 h-11 shrink-0 drop-shadow-sm group-hover:scale-105 transition-transform">
-            <svg viewBox="0 0 64 64" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <radialGradient id="globeSilver" cx="35%" cy="30%" r="70%">
-                  <stop offset="0%" stop-color="#FFFFFF"/>
-                  <stop offset="45%" stop-color="#E2E8F0"/>
-                  <stop offset="80%" stop-color="#94A3B8"/>
-                  <stop offset="100%" stop-color="#64748B"/>
-                </radialGradient>
-                <linearGradient id="navyR" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#1E3163"/>
-                  <stop offset="100%" stop-color="#0D1730"/>
-                </linearGradient>
-              </defs>
-              <!-- Outer Metallic Globe Sphere -->
-              <circle cx="32" cy="32" r="28" fill="url(#globeSilver)" stroke="#CBD5E1" stroke-width="1.5"/>
-              <!-- Subtle Latitude/Longitude Arcs -->
-              <ellipse cx="32" cy="32" rx="14" ry="27" fill="none" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="1.2"/>
-              <path d="M6 25 Q32 33 58 25" fill="none" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="1.2"/>
-              <path d="M6 39 Q32 47 58 39" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.2"/>
-              <!-- Bold Stylized Navy 'R' -->
-              <path d="M21 47V17h13.5c5.8 0 9.8 3.5 9.8 8.9 0 4.3-2.5 7.4-6.6 8.4l7.6 12.7h-7.3l-6.6-11.7h-4.1V47H21zm6.3-16.8h6.4c2.7 0 4.3-1.5 4.3-3.9 0-2.4-1.6-3.9-4.3-3.9h-6.4v7.8z" fill="url(#navyR)"/>
-              <!-- Signature Crimson Red Swoop Accent -->
-              <path d="M12 43 C22 33, 39 27, 54 22 C41 30, 26 37, 15 47 Z" fill="#E11D24"/>
-            </svg>
-          </div>
+          <img
+            src="logo.png"
+            alt="Refer It all Logo"
+            class="h-12 sm:h-14 w-auto object-contain"
+            onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');"
+          />
+          <div class="hidden flex items-center gap-2.5">
+            <!-- Metallic 3D Silver Sphere + Navy Ribbon 'R' & Red Scales of Justice Emblem -->
+            <div class="w-12 h-12 shrink-0 drop-shadow-sm group-hover:scale-105 transition-transform">
+              <svg viewBox="0 0 80 80" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="riaSphereSilver" cx="35%" cy="28%" r="72%">
+                    <stop offset="0%" stop-color="#FFFFFF"/>
+                    <stop offset="48%" stop-color="#E5E7EB"/>
+                    <stop offset="82%" stop-color="#9CA3AF"/>
+                    <stop offset="100%" stop-color="#6B7280"/>
+                  </radialGradient>
+                  <linearGradient id="riaNavyRibbon" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#3b529c"/>
+                    <stop offset="50%" stop-color="#27376c"/>
+                    <stop offset="100%" stop-color="#162042"/>
+                  </linearGradient>
+                </defs>
+                <!-- 3D Silver Sphere -->
+                <circle cx="40" cy="40" r="35" fill="url(#riaSphereSilver)" stroke="#9CA3AF" stroke-width="1"/>
+                <!-- Subtle White Bottom-Right Highlight Swoosh -->
+                <path d="M22 65 Q45 71 63 53" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+                <!-- Stylized Navy Ribbon 'R' Bowl & Leg -->
+                <path d="M27 22 C31 15, 55 14, 58 28 C60 39, 49 44, 37 44 L56 64 L47 64 L31 44 L31 61 L26 61 L26 24 C26 23, 26.5 22.5, 27 22 Z M32 23 L32 39 C43 39, 51 36, 50 28 C49 21, 39 20, 32 23 Z" fill="url(#riaNavyRibbon)"/>
+                <!-- Crimson Red (#ca242b) Scales of Justice Hanging on Left of 'R' Stem -->
+                <g fill="#ca242b" stroke="#ca242b">
+                  <!-- Top Finial & Vertical Pillar -->
+                  <circle cx="28.5" cy="24" r="2.2" stroke="none"/>
+                  <line x1="28.5" y1="25" x2="28.5" y2="57" stroke-width="2.2" stroke-linecap="round"/>
+                  <polygon points="25,58 32,58 28.5,54" stroke="none"/>
+                  <!-- Horizontal Balance Beam -->
+                  <path d="M16 36 Q28.5 33 41 36" fill="none" stroke-width="1.8" stroke-linecap="round"/>
+                  <!-- Left Scale Strings & Pan -->
+                  <line x1="16" y1="36" x2="12" y2="48" stroke-width="1"/>
+                  <line x1="16" y1="36" x2="20" y2="48" stroke-width="1"/>
+                  <path d="M10.5 48 Q16 54 21.5 48 Z" stroke="none"/>
+                  <!-- Right Scale Strings & Pan -->
+                  <line x1="41" y1="36" x2="37" y2="45" stroke-width="1"/>
+                  <line x1="41" y1="36" x2="45" y2="45" stroke-width="1"/>
+                  <path d="M35.5 45 Q41 51 46.5 45 Z" stroke="none"/>
+                </g>
+              </svg>
+            </div>
 
-          <!-- Classic Editorial Wordmark: 'Refer' (Navy) + 'It' (Crimson Red) + 'all' (Navy) -->
-          <div class="flex items-baseline tracking-tight leading-none select-none">
-            <span class="font-serifLogo font-bold text-[26px] sm:text-[28px] text-brandNavy">Refer</span>
-            <span class="font-serifLogo font-bold text-[26px] sm:text-[28px] text-brandRed ml-0.5">It</span>
-            <span class="font-serifLogo font-bold text-[26px] sm:text-[28px] text-brandNavy ml-1">all</span>
+            <!-- Exact Editorial Serif Wordmark: 'Refer' (#27376c) + 'It all' (#ca242b) -->
+            <div class="flex items-baseline tracking-tight leading-none select-none">
+              <span class="font-serifLogo font-bold text-[27px] sm:text-[30px] text-brandNavy">Refer</span>
+              <span class="font-serifLogo font-bold text-[27px] sm:text-[30px] text-brandRed ml-0.5">It all</span>
+            </div>
           </div>
         </a>
 
@@ -1140,17 +1163,34 @@
         <!-- Brand Column with White Pill Logo Lockup -->
         <div class="md:col-span-5 space-y-4">
           <a href="#home" class="inline-flex items-center gap-2.5 bg-white px-4 py-2 rounded-[6px] shadow-sm">
-            <div class="w-9 h-9 shrink-0">
-              <svg viewBox="0 0 64 64" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="32" cy="32" r="28" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1.5"/>
-                <path d="M21 47V17h13.5c5.8 0 9.8 3.5 9.8 8.9 0 4.3-2.5 7.4-6.6 8.4l7.6 12.7h-7.3l-6.6-11.7h-4.1V47H21zm6.3-16.8h6.4c2.7 0 4.3-1.5 4.3-3.9 0-2.4-1.6-3.9-4.3-3.9h-6.4v7.8z" fill="#142143"/>
-                <path d="M12 43 C22 33, 39 27, 54 22 C41 30, 26 37, 15 47 Z" fill="#E11D24"/>
-              </svg>
-            </div>
-            <div class="flex items-baseline tracking-tight leading-none">
-              <span class="font-serifLogo font-bold text-2xl text-brandNavy">Refer</span>
-              <span class="font-serifLogo font-bold text-2xl text-brandRed ml-0.5">It</span>
-              <span class="font-serifLogo font-bold text-2xl text-brandNavy ml-1">all</span>
+            <img
+              src="logo.png"
+              alt="Refer It all Logo"
+              class="h-10 w-auto object-contain"
+              onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');"
+            />
+            <div class="hidden flex items-center gap-2">
+              <div class="w-9 h-9 shrink-0">
+                <svg viewBox="0 0 80 80" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="40" cy="40" r="35" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="1"/>
+                  <path d="M27 22 C31 15, 55 14, 58 28 C60 39, 49 44, 37 44 L56 64 L47 64 L31 44 L31 61 L26 61 L26 24 C26 23, 26.5 22.5, 27 22 Z M32 23 L32 39 C43 39, 51 36, 50 28 C49 21, 39 20, 32 23 Z" fill="#27376c"/>
+                  <g fill="#ca242b" stroke="#ca242b">
+                    <circle cx="28.5" cy="24" r="2.2" stroke="none"/>
+                    <line x1="28.5" y1="25" x2="28.5" y2="57" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M16 36 Q28.5 33 41 36" fill="none" stroke-width="1.8" stroke-linecap="round"/>
+                    <line x1="16" y1="36" x2="12" y2="48" stroke-width="1"/>
+                    <line x1="16" y1="36" x2="20" y2="48" stroke-width="1"/>
+                    <path d="M10.5 48 Q16 54 21.5 48 Z" stroke="none"/>
+                    <line x1="41" y1="36" x2="37" y2="45" stroke-width="1"/>
+                    <line x1="41" y1="36" x2="45" y2="45" stroke-width="1"/>
+                    <path d="M35.5 45 Q41 51 46.5 45 Z" stroke="none"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="flex items-baseline tracking-tight leading-none">
+                <span class="font-serifLogo font-bold text-2xl text-brandNavy">Refer</span>
+                <span class="font-serifLogo font-bold text-2xl text-brandRed ml-0.5">It all</span>
+              </div>
             </div>
           </a>
           <p class="text-sm text-slate-300 leading-relaxed max-w-sm">
