@@ -101,6 +101,12 @@
         </a>
       </div>
     </div>
+        <a href="tel:+12399897094" class="font-semibold hover:text-white/80 transition-colors whitespace-nowrap">
+          <i class="fa-solid fa-phone text-brandRed mr-1.5" aria-hidden="true"></i>
+          239-989-7094
+        </a>
+      </div>
+    </div>
   </div>
 
   <!-- MAIN NAVIGATION HEADER -->
@@ -109,9 +115,7 @@
       <!-- Brand Logo -->
       <a href="#top" class="flex items-center shrink-0 focus:outline-none" aria-label="Refer It All Home">
         <img
-          src="./logo.png"
-          data-fallbacks="image0.jpeg,logo.jpeg,logo.jpg"
-          onerror="handleLogoFallback(this)"
+          src="./image0.jpeg"
           alt="Refer It All Logo"
           class="h-12 sm:h-14 w-auto object-contain header-logo-blend"
         />
@@ -128,7 +132,7 @@
       <!-- Desktop Actions -->
       <div class="hidden sm:flex items-center gap-3">
         <a
-          href="tel:+18005550199"
+          href="tel:+12399897094"
           class="inline-flex items-center gap-2 bg-brandRed hover:bg-brandRedDark text-white font-bold text-sm px-5 py-2.5 rounded-full shadow-md transition-all"
         >
           <i class="fa-solid fa-phone-volume" aria-hidden="true"></i>
@@ -145,7 +149,7 @@
       <!-- Mobile Controls -->
       <div class="flex sm:hidden items-center gap-2">
         <a
-          href="tel:+18005550199"
+          href="tel:+12399897094"
           class="inline-flex items-center gap-1.5 bg-brandRed hover:bg-brandRedDark text-white font-bold text-xs px-3.5 py-2.5 rounded-full shadow-md"
         >
           <i class="fa-solid fa-phone" aria-hidden="true"></i>
@@ -181,8 +185,6 @@
     <div class="hidden lg:block absolute inset-0">
       <img
         src="./sameer-bg.jpeg"
-        data-fallbacks="sameer-bg.jpg,sameer-bg.png"
-        onerror="handleHeroFallback(this)"
         alt="Refer It All Leadership"
         class="w-full h-full object-cover object-[72%_20%]"
       />
@@ -211,11 +213,11 @@
 
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
             <a
-              href="tel:+18005550199"
+              href="tel:+12399897094"
               class="inline-flex items-center justify-center gap-3 bg-brandRed hover:bg-brandRedDark text-white font-bold text-base px-8 py-4 rounded-xl shadow-lg transition-all"
             >
               <i class="fa-solid fa-phone-volume text-lg" aria-hidden="true"></i>
-              <span data-i18n="heroCallCta">Call Now: (800) 555-0199</span>
+              <span data-i18n="heroCallCta">Call Now: 239-989-7094</span>
             </a>
             <a
               href="#contact"
@@ -232,8 +234,6 @@
           <div class="relative rounded-2xl overflow-hidden shadow-2xl border-2 border-white/20 max-w-md mx-auto">
             <img
               src="./sameer-bg.jpeg"
-              data-fallbacks="sameer-bg.jpg,sameer-bg.png"
-              onerror="handleHeroFallback(this)"
               alt="Refer It All Founder"
               class="w-full h-72 sm:h-80 object-cover object-top"
             />
@@ -486,7 +486,7 @@
               </div>
               <div>
                 <p class="text-white/70 text-xs uppercase font-semibold tracking-wider" data-i18n="callNow">Call Now</p>
-                <a href="tel:+18005550199" class="text-lg font-bold hover:text-white/85 transition-colors">(800) 555-0199</a>
+                <a href="tel:+12399897094" class="text-lg font-bold hover:text-white/85 transition-colors">239-989-7094</a>
               </div>
             </div>
 
@@ -496,8 +496,7 @@
               </div>
               <div>
                 <p class="text-white/70 text-xs uppercase font-semibold tracking-wider" data-i18n="labelEmailShort">Email</p>
-                <!-- TODO: Replace with your live Refer It All email address -->
-                <a href="mailto:info@referitall.com" class="font-semibold hover:text-white/85 transition-colors break-all">info@referitall.com</a>
+                <a href="mailto:contact@referitall.com" class="font-semibold hover:text-white/85 transition-colors break-all">contact@referitall.com</a>
               </div>
             </div>
 
@@ -530,6 +529,7 @@
                   name="fullName"
                   type="text"
                   required
+                  data-i18n-placeholder="placeholderName"
                   placeholder="Your full name"
                   class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3.5 text-sm text-brandBlack placeholder-gray-400 focus:border-brandNavy focus:outline-none focus:ring-2 focus:ring-brandNavy/20"
                 />
@@ -544,7 +544,8 @@
                   name="phone"
                   type="tel"
                   required
-                  placeholder="(555) 123-4567"
+                  data-i18n-placeholder="placeholderPhone"
+                  placeholder="(239) 989-7094"
                   class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3.5 text-sm text-brandBlack placeholder-gray-400 focus:border-brandNavy focus:outline-none focus:ring-2 focus:ring-brandNavy/20"
                 />
               </div>
@@ -558,6 +559,7 @@
                   name="email"
                   type="email"
                   required
+                  data-i18n-placeholder="placeholderEmail"
                   placeholder="you@example.com"
                   class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3.5 text-sm text-brandBlack placeholder-gray-400 focus:border-brandNavy focus:outline-none focus:ring-2 focus:ring-brandNavy/20"
                 />
@@ -588,10 +590,9 @@
               <p><span class="font-bold text-brandNavy">Email Address:</span> <span id="summaryEmail" class="text-gray-700"></span></p>
             </div>
             <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-              <!-- TODO: Replace mailto address with your live Refer It All inbox -->
               <a
                 id="mailtoBtn"
-                href="mailto:info@referitall.com"
+                href="mailto:contact@referitall.com"
                 class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brandNavy hover:bg-brandNavyDark text-white font-bold text-sm px-6 py-3 rounded-xl transition-all"
               >
                 <i class="fa-solid fa-envelope" aria-hidden="true"></i>
@@ -619,9 +620,7 @@
         <div class="md:col-span-5">
           <div class="inline-block bg-white rounded-2xl px-4 py-2.5 shadow-md mb-4">
             <img
-              src="./logo.png"
-              data-fallbacks="image0.jpeg,logo.jpeg,logo.jpg"
-              onerror="handleLogoFallback(this)"
+              src="./image0.jpeg"
               alt="Refer It All Logo"
               class="h-10 w-auto object-contain"
             />
@@ -644,14 +643,13 @@
         <div class="md:col-span-4">
           <h4 class="font-bold text-sm uppercase tracking-wider text-white mb-4" data-i18n="connectWithUs">Connect With Us</h4>
           <p class="text-sm text-white/85 mb-1">
-            <a href="tel:+18005550199" class="hover:text-white font-semibold">(800) 555-0199</a>
+            <a href="tel:+12399897094" class="hover:text-white font-semibold">239-989-7094</a>
           </p>
           <p class="text-sm text-white/80 mb-5" data-i18n="utilityHours">Mon–Fri: 9:00 AM – 6:00 PM ET</p>
 
           <div class="flex items-center gap-3">
-            <!-- TODO: Replace with live Refer It All Facebook URL -->
             <a
-              href="https://www.facebook.com/"
+              href="https://www.facebook.com/profile.php?id=61562704709477"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Refer It All on Facebook"
@@ -660,9 +658,8 @@
               <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
             </a>
 
-            <!-- TODO: Replace with live Refer It All Instagram URL -->
             <a
-              href="https://www.instagram.com/"
+              href="https://www.instagram.com/referitall/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Refer It All on Instagram"
@@ -698,7 +695,7 @@
         heroTitle: 'Injured? We Connect You With a Trusted Attorney—Fast & Free.',
         heroSubtitle: 'You don’t have to navigate an injury alone. Share your contact details and our team will personally match you with an experienced legal professional—with zero upfront cost and complete confidentiality.',
         heroLanguages: 'English, Spanish, Arabic & Portuguese • No Upfront Fee',
-        heroCallCta: 'Call Now: (800) 555-0199',
+        heroCallCta: 'Call Now: 239-989-7094',
         requestCallback: 'Request a Call Back',
         casesEyebrow: 'Who We Help',
         casesTitle: 'Cases We Connect You With',
@@ -747,6 +744,9 @@
         labelName: 'Full Name',
         labelPhone: 'Phone Number',
         labelEmail: 'Email Address',
+        placeholderName: 'Your full name',
+        placeholderPhone: '(239) 989-7094',
+        placeholderEmail: 'you@example.com',
         submitBtn: 'Submit Referral Request',
         receiptTitle: 'Request Ready!',
         receiptDesc: 'Thank you for contacting Refer It All. Here is a summary of your request:',
@@ -774,7 +774,7 @@
         heroTitle: '¿Lesionado? Le Conectamos Con un Abogado de Confianza—Rápido y Gratis.',
         heroSubtitle: 'No tiene que enfrentar una lesión solo. Comparta sus datos y nuestro equipo le conectará con un profesional legal con experiencia, sin costo inicial y con confidencialidad.',
         heroLanguages: 'Inglés, Español, Árabe y Portugués • Sin Pago Inicial',
-        heroCallCta: 'Llame Ahora: (800) 555-0199',
+        heroCallCta: 'Llame Ahora: 239-989-7094',
         requestCallback: 'Solicitar Devolución de Llamada',
         casesEyebrow: 'A Quién Ayudamos',
         casesTitle: 'Casos Que Conectamos',
@@ -823,6 +823,9 @@
         labelName: 'Nombre Completo',
         labelPhone: 'Número de Teléfono',
         labelEmail: 'Correo Electrónico',
+        placeholderName: 'Su nombre completo',
+        placeholderPhone: '(239) 989-7094',
+        placeholderEmail: 'usted@ejemplo.com',
         submitBtn: 'Enviar Solicitud',
         receiptTitle: '¡Solicitud Lista!',
         receiptDesc: 'Gracias por contactar a Refer It All. Resumen de su solicitud:',
@@ -850,7 +853,7 @@
         heroTitle: 'هل تعرضت لإصابة؟ نربطك بمحامٍ موثوق بسرعة ومجاناً.',
         heroSubtitle: 'لست مضطراً لمواجهة الإصابة وحدك. اترك بياناتك وسيرشح فريقنا محامياً ذا خبرة بسرية تامة وبدون أي رسوم مقدمة.',
         heroLanguages: 'الإنجليزية، الإسبانية، العربية والبرتغالية • بدون رسوم مقدمة',
-        heroCallCta: 'اتصل الآن: (800) 555-0199',
+        heroCallCta: 'اتصل الآن: 239-989-7094',
         requestCallback: 'اطلب معاودة الاتصال',
         casesEyebrow: 'من نساعد',
         casesTitle: 'القضايا التي نربطك بها',
@@ -899,6 +902,9 @@
         labelName: 'الاسم الكامل',
         labelPhone: 'رقم الهاتف',
         labelEmail: 'البريد الإلكتروني',
+        placeholderName: 'الاسم الكامل',
+        placeholderPhone: '(239) 989-7094',
+        placeholderEmail: 'name@example.com',
         submitBtn: 'إرسال طلب الإحالة',
         receiptTitle: 'الطلب جاهز!',
         receiptDesc: 'شكراً لتواصلك مع Refer It All. هذا ملخص طلبك:',
@@ -926,7 +932,7 @@
         heroTitle: 'Ferido? Conectamos Você a um Advogado de Confiança—Rápido e Grátis.',
         heroSubtitle: 'Você não precisa enfrentar uma lesão sozinho. Informe seus dados e nossa equipe fará a indicação com sigilo total e sem custo inicial.',
         heroLanguages: 'Inglês, Espanhol, Árabe e Português • Sem Taxa Inicial',
-        heroCallCta: 'Ligue Agora: (800) 555-0199',
+        heroCallCta: 'Ligue Agora: 239-989-7094',
         requestCallback: 'Solicitar Retorno',
         casesEyebrow: 'Quem Ajudamos',
         casesTitle: 'Casos Que Conectamos',
@@ -975,6 +981,9 @@
         labelName: 'Nome Completo',
         labelPhone: 'Telefone',
         labelEmail: 'E-mail',
+        placeholderName: 'Seu nome completo',
+        placeholderPhone: '(239) 989-7094',
+        placeholderEmail: 'voce@exemplo.com',
         submitBtn: 'Enviar Solicitação',
         receiptTitle: 'Solicitação Pronta!',
         receiptDesc: 'Obrigado por contatar a Refer It All. Resumo do pedido:',
@@ -1000,6 +1009,11 @@
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const key = el.getAttribute('data-i18n');
         if (dict[key]) el.textContent = dict[key];
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key]) el.setAttribute('placeholder', dict[key]);
       });
 
       document.querySelectorAll('.lang-btn').forEach((btn) => {
@@ -1098,7 +1112,7 @@
             `Email Address: ${email}`,
           ].join('\n'));
 
-          document.getElementById('mailtoBtn').href = `mailto:info@referitall.com?subject=${subject}&body=${body}`;
+          document.getElementById('mailtoBtn').href = `mailto:contact@referitall.com?subject=${subject}&body=${body}`;
 
           formContainer.classList.add('hidden');
           receiptCard.classList.remove('hidden');
