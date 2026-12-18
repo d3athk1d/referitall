@@ -3,20 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Refer It All | Nationwide Personal Injury Referral Network</title>
-  <meta name="description" content="Free, confidential referrals to trusted personal injury attorneys across all 50 U.S. states and D.C. We speak English, Spanish, Arabic & Portuguese." />
+  <title>Refer It All | Personal Injury Referral Network</title>
+  <meta name="description" content="Free, confidential personal injury referrals connecting you with trusted attorneys nationwide across all 50 states &amp; D.C. Se habla Español. Languages: English, Spanish, Arabic &amp; Portuguese." />
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Font Awesome 6 -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
-  <!-- Google Fonts: Montserrat (Default) & Playfair Display (Fallback Wordmark) -->
+  <!-- Google Fonts: Montserrat -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -24,906 +20,836 @@
           colors: {
             brandBlack: '#000000',
             brandNavy: '#27376c',
-            brandNavyDark: '#1b2750',
+            brandNavyDark: '#192447',
             brandRed: '#ca242b',
-            brandRedDark: '#a61b21',
-            brandWhite: '#ffffff',
+            brandRedDark: '#a51c22',
           },
           fontFamily: {
             sans: ['Montserrat', 'sans-serif'],
-            serif: ['"Playfair Display"', 'Georgia', 'serif'],
           },
-          boxShadow: {
-            soft: '0 10px 30px -10px rgba(39, 55, 108, 0.14)',
-            card: '0 16px 40px -16px rgba(39, 55, 108, 0.18)',
-          }
-        }
-      }
+        },
+      },
     };
   </script>
 
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
   <style>
-    /* Base typography strictly Montserrat Regular 400 */
     body {
       font-family: 'Montserrat', sans-serif;
-      font-weight: 400;
       color: #000000;
       background-color: #ffffff;
-      overflow-x: hidden;
     }
 
-    /* Custom FAQ Accordion transition */
-    .faq-content {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.3s ease, opacity 0.3s ease;
-      opacity: 0;
-    }
-    .faq-item.active .faq-content {
-      max-height: 300px;
-      opacity: 1;
-    }
-    .faq-item.active .faq-icon {
-      transform: rotate(180deg);
+    /* Blend away subtle white background tint on light headers */
+    .header-logo-blend {
+      mix-blend-mode: multiply;
     }
 
-    /* Unified Team Portrait Framing */
-    .team-portrait-wrap {
-      background: linear-gradient(180deg, #e8ecf4 0%, #d4dceb 100%);
-      position: relative;
-      overflow: hidden;
+    /* Unified studio framing & lighting filter for team portraits */
+    .team-portrait-frame {
+      background: linear-gradient(160deg, #27376c 0%, #192447 58%, #0e152c 100%);
     }
+
     .team-portrait-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      filter: contrast(1.03) saturate(0.95);
-      transition: transform 0.35s ease;
+      filter: contrast(1.04) saturate(0.95) brightness(1.02);
     }
-    .team-card:hover .team-portrait-img {
-      transform: scale(1.03);
+
+    /* Soft card hover elevation */
+    .service-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px -12px rgba(39, 55, 108, 0.16);
+      border-color: rgba(39, 55, 108, 0.28);
     }
   </style>
 </head>
-<body class="bg-white text-black antialiased selection:bg-brandRed selection:text-white">
+<body class="bg-white text-brandBlack antialiased overflow-x-hidden">
 
-  <!-- Slim Top Utility Bar -->
-  <div class="bg-brandNavy text-white text-xs sm:text-sm py-2 px-4 border-b border-white/10">
+  <!-- TOP UTILITY BAR -->
+  <div class="bg-brandNavyDark text-white text-xs sm:text-sm py-2.5 px-4">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
-      <div class="flex items-center gap-2">
-        <i class="fa-solid fa-globe text-brandRed"></i>
-        <span>We speak <strong class="font-semibold">English, Spanish, Arabic &amp; Portuguese</strong></span>
-      </div>
-      <div class="flex items-center gap-4">
-        <span class="hidden md:inline-flex items-center gap-1.5 text-white/90">
-          <i class="fa-regular fa-clock text-brandRed"></i>
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1">
+        <span class="font-medium tracking-wide">
+          <i class="fa-solid fa-globe text-brandRed mr-1.5" aria-hidden="true"></i>
+          Languages: <strong class="font-semibold">English, Spanish, Arabic &amp; Portuguese</strong>
+        </span>
+        <span class="hidden md:inline text-white/40">|</span>
+        <span class="hidden md:inline text-white/90">
+          <i class="fa-regular fa-clock text-brandRed mr-1.5" aria-hidden="true"></i>
           Mon–Fri: 9:00 AM – 6:00 PM ET (Florida Time)
         </span>
-        <a href="tel:8005550199" class="font-semibold hover:text-white/80 transition inline-flex items-center gap-1.5">
-          <i class="fa-solid fa-phone text-brandRed"></i>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="tel:+18005550199" class="font-semibold hover:text-white/80 transition-colors whitespace-nowrap">
+          <i class="fa-solid fa-phone text-brandRed mr-1.5" aria-hidden="true"></i>
           (800) 555-0199
         </a>
       </div>
     </div>
   </div>
 
-  <!-- Sticky Header & Navigation (No Services Link) -->
+  <!-- MAIN NAVIGATION HEADER (No 'Services' link) -->
   <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      <!-- Exact Brand Logo with Fallbacks -->
-      <a href="#top" class="flex items-center gap-3 shrink-0 focus:outline-none" aria-label="Refer It All Home">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Exact Brand Logo -->
+      <a href="#top" class="flex items-center shrink-0 focus:outline-none" aria-label="Refer It All Home">
         <img
           src="image0.jpeg"
+          data-fallbacks="logo.jpeg,logo.jpg,logo.png"
+          onerror="handleImgFallback(this)"
           alt="Refer It All Logo"
-          class="h-12 sm:h-14 w-auto object-contain"
-          data-fallback-step="0"
-          onerror="handleLogoFallback(this)"
+          class="h-12 sm:h-14 w-auto object-contain header-logo-blend"
         />
-        <div class="hidden items-center gap-2.5" id="header-logo-fallback">
-          <div class="w-11 h-11 rounded-full bg-gradient-to-br from-gray-100 via-gray-300 to-gray-500 flex items-center justify-center shadow-inner border border-gray-300">
-            <span class="font-serif font-extrabold text-brandNavy text-2xl leading-none">R</span>
-          </div>
-          <span class="font-serif font-bold text-2xl tracking-tight leading-none">
-            <span class="text-brandNavy">Refer</span><span class="text-brandRed">It all</span>
-          </span>
-        </div>
       </a>
 
       <!-- Desktop Navigation -->
-      <nav class="hidden md:flex items-center gap-7" aria-label="Primary Navigation">
-        <a href="#how-it-works" class="text-sm font-semibold text-brandNavy hover:text-brandRed transition">How It Works</a>
-        <a href="#team" class="text-sm font-semibold text-brandNavy hover:text-brandRed transition">Meet Our Team</a>
-        <a href="#contact" class="text-sm font-semibold text-brandNavy hover:text-brandRed transition">Contact Us</a>
-        <a href="tel:8005550199" class="inline-flex items-center gap-2 bg-brandRed hover:bg-brandRedDark text-white text-sm font-bold px-5 py-2.5 rounded-lg shadow-md transition transform hover:-translate-y-0.5">
-          <i class="fa-solid fa-phone-volume"></i>
-          Call Now
-        </a>
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-semibold text-brandNavy">
+        <a href="#how-it-works" class="hover:text-brandRed transition-colors">How It Works</a>
+        <a href="#team" class="hover:text-brandRed transition-colors">Meet Our Team</a>
+        <a href="#commitment" class="hover:text-brandRed transition-colors">Our Commitment</a>
+        <a href="#contact" class="hover:text-brandRed transition-colors">Contact Us</a>
       </nav>
 
-      <!-- Mobile Controls -->
-      <div class="flex md:hidden items-center gap-2">
-        <a href="tel:8005550199" class="inline-flex items-center gap-1.5 bg-brandRed hover:bg-brandRedDark text-white text-xs font-bold px-3.5 py-2 rounded-lg shadow transition">
-          <i class="fa-solid fa-phone"></i>
-          Call Now
+      <!-- Desktop CTA + Prominent Call Now -->
+      <div class="hidden sm:flex items-center gap-3">
+        <a
+          href="tel:+18005550199"
+          class="inline-flex items-center gap-2 bg-brandRed hover:bg-brandRedDark text-white font-bold text-sm px-5 py-2.5 rounded-full shadow-md transition-all"
+        >
+          <i class="fa-solid fa-phone-volume" aria-hidden="true"></i>
+          <span>Call Now</span>
+        </a>
+        <a
+          href="#contact"
+          class="inline-flex items-center gap-2 bg-brandNavy hover:bg-brandNavyDark text-white font-semibold text-sm px-5 py-2.5 rounded-full shadow-sm transition-all"
+        >
+          <span>Get Referred</span>
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <div class="flex sm:hidden items-center gap-2">
+        <a
+          href="tel:+18005550199"
+          class="inline-flex items-center gap-1.5 bg-brandRed hover:bg-brandRedDark text-white font-bold text-xs px-3.5 py-2.5 rounded-full shadow-md"
+        >
+          <i class="fa-solid fa-phone" aria-hidden="true"></i>
+          <span>Call Now</span>
         </a>
         <button
-          id="mobile-menu-btn"
+          id="mobileMenuBtn"
           type="button"
-          class="p-2.5 rounded-lg text-brandNavy hover:bg-gray-100 focus:outline-none"
           aria-label="Toggle Menu"
           aria-expanded="false"
+          class="p-2.5 rounded-xl border border-gray-200 text-brandNavy hover:bg-gray-100 transition-colors"
         >
-          <i class="fa-solid fa-bars text-xl" id="mobile-menu-icon"></i>
+          <i class="fa-solid fa-bars text-lg" aria-hidden="true"></i>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Dropdown Menu -->
-    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-200 px-4 pt-3 pb-5 space-y-2 shadow-lg">
-      <a href="#how-it-works" class="block px-4 py-3 rounded-lg text-brandNavy font-semibold hover:bg-gray-50 mobile-nav-link">How It Works</a>
-      <a href="#team" class="block px-4 py-3 rounded-lg text-brandNavy font-semibold hover:bg-gray-50 mobile-nav-link">Meet Our Team</a>
-      <a href="#contact" class="block px-4 py-3 rounded-lg text-brandNavy font-semibold hover:bg-gray-50 mobile-nav-link">Contact Us</a>
-      <a href="tel:8005550199" class="mt-2 flex items-center justify-center gap-2 w-full bg-brandRed text-white font-bold py-3 rounded-lg shadow">
-        <i class="fa-solid fa-phone-volume"></i>
-        Call (800) 555-0199
-      </a>
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-gray-100 px-4 py-4 shadow-lg">
+      <nav class="flex flex-col space-y-3 text-sm font-semibold text-brandNavy">
+        <a href="#how-it-works" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-gray-50 hover:text-brandRed transition-colors">How It Works</a>
+        <a href="#team" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-gray-50 hover:text-brandRed transition-colors">Meet Our Team</a>
+        <a href="#commitment" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-gray-50 hover:text-brandRed transition-colors">Our Commitment</a>
+        <a href="#contact" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-gray-50 hover:text-brandRed transition-colors">Contact Us</a>
+        <a href="#contact" class="mobile-nav-link mt-2 text-center bg-brandNavy text-white py-3 rounded-xl font-bold">Request a Free Referral</a>
+      </nav>
     </div>
   </header>
 
-  <main id="top">
-    <!-- Hero Section -->
-    <section class="relative bg-brandNavy overflow-hidden">
-      <!-- Desktop Background Image with Lighter Navy Gradient Overlay -->
-      <div class="hidden lg:block absolute inset-0">
-        <img
-          src="sameer-bg.jpg"
-          alt="Sameer from Refer It All"
-          class="w-full h-full object-cover object-right-top"
-          onerror="this.src='https://placehold.co/1600x900/27376c/ffffff?text=Refer+It+All';"
-        />
-        <div class="absolute inset-0 bg-gradient-to-r from-[#27376c]/90 via-[#27376c]/65 to-[#27376c]/15"></div>
-      </div>
+  <!-- HERO SECTION -->
+  <section id="top" class="relative bg-brandNavy overflow-hidden">
+    <!-- Desktop Background Photo + Lightened Navy Overlay -->
+    <div class="hidden lg:block absolute inset-0">
+      <img
+        src="sameer-bg.jpeg"
+        data-fallbacks="sameer-bg.jpg,sameer-bg.png"
+        onerror="handleImgFallback(this)"
+        alt="Refer It All Leadership"
+        class="w-full h-full object-cover object-[72%_20%]"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-[#192447]/90 via-[#27376c]/65 to-[#27376c]/20"></div>
+    </div>
 
-      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-24">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <!-- Text Content -->
-          <div class="lg:col-span-7 text-white z-10">
-            <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/25 text-white text-xs sm:text-sm font-medium px-4 py-1.5 rounded-full mb-5">
-              <i class="fa-solid fa-shield-halved text-brandRed"></i>
-              <span>English, Spanish, Arabic &amp; Portuguese &bull; No Upfront Fee</span>
-            </div>
-
-            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight mb-5">
-              Injured or Need Trusted Legal Help? We Connect You With the Right Attorney.
-            </h1>
-
-            <p class="text-base sm:text-lg text-white/95 leading-relaxed max-w-2xl mb-8">
-              When life throws the unexpected at you, finding the right help shouldn’t be overwhelming. We provide free, confidential referrals across <strong>all 50 states &amp; D.C.</strong>—so you feel supported from the very first call.
-            </p>
-
-            <!-- Prominent Phone & CTAs -->
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-              <a href="tel:8005550199" class="inline-flex items-center justify-center gap-2.5 bg-brandRed hover:bg-brandRedDark text-white font-bold text-base sm:text-lg px-7 py-4 rounded-xl shadow-lg transition transform hover:-translate-y-0.5">
-                <i class="fa-solid fa-phone-volume"></i>
-                Call Now: (800) 555-0199
-              </a>
-              <a href="#contact" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-gray-100 text-brandNavy font-bold text-base px-7 py-4 rounded-xl shadow-md transition">
-                Request a Free Callback
-                <i class="fa-solid fa-arrow-right text-brandRed"></i>
-              </a>
-            </div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 py-12 sm:py-16 lg:py-24">
+        <!-- Hero Copy Column -->
+        <div class="lg:col-span-7 text-white z-10 order-2 lg:order-1">
+          <!-- Single mention of 50 states & D.C. + Languages badge -->
+          <div class="inline-flex flex-wrap items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/25 rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold mb-6">
+            <span class="w-2 h-2 rounded-full bg-brandRed"></span>
+            <span>Free Personal Injury Referrals • All 50 States &amp; D.C.</span>
           </div>
 
-          <!-- Mobile / Tablet Stacked Photo Frame (Never overlaps text) -->
-          <div class="lg:hidden">
-            <div class="relative rounded-2xl overflow-hidden shadow-2xl border-2 border-white/20 bg-brandNavyDark aspect-[4/3] sm:aspect-[16/10]">
-              <img
-                src="sameer-bg.jpg"
-                alt="Sameer from Refer It All"
-                class="w-full h-full object-cover object-top"
-                onerror="this.src='https://placehold.co/900x600/27376c/ffffff?text=Refer+It+All';"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-[#27376c]/45 via-transparent to-transparent"></div>
-            </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight mb-5">
+            Injured? We Connect You With a Trusted Attorney—Fast &amp; Free.
+          </h1>
+
+          <p class="text-base sm:text-lg text-white/90 leading-relaxed max-w-2xl mb-6">
+            You don’t have to navigate an injury alone. Tell us how to reach you, and our team will personally match you with an experienced legal professional—with zero upfront cost and complete confidentiality.
+          </p>
+
+          <p class="text-xs sm:text-sm font-semibold text-white/95 mb-8">
+            <i class="fa-solid fa-comments text-brandRed mr-2" aria-hidden="true"></i>
+            English, Spanish, Arabic &amp; Portuguese • No Upfront Fee
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+            <a
+              href="tel:+18005550199"
+              class="inline-flex items-center justify-center gap-3 bg-brandRed hover:bg-brandRedDark text-white font-bold text-base px-8 py-4 rounded-xl shadow-lg transition-all"
+            >
+              <i class="fa-solid fa-phone-volume text-lg" aria-hidden="true"></i>
+              <span>Call Now: (800) 555-0199</span>
+            </a>
+            <a
+              href="#contact"
+              class="inline-flex items-center justify-center gap-2 bg-white hover:bg-gray-100 text-brandNavy font-bold text-base px-8 py-4 rounded-xl shadow-md transition-all"
+            >
+              <span>Request a Call Back</span>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Stacked Mobile/Tablet Photo Frame (keeps text completely off Sameer's face) -->
+        <div class="lg:hidden order-1">
+          <div class="relative rounded-2xl overflow-hidden shadow-2xl border-2 border-white/20 max-w-md mx-auto">
+            <img
+              src="sameer-bg.jpeg"
+              data-fallbacks="sameer-bg.jpg,sameer-bg.png"
+              onerror="handleImgFallback(this)"
+              alt="Refer It All Founder"
+              class="w-full h-72 sm:h-80 object-cover object-top"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#192447]/45 via-transparent to-transparent"></div>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- 6 White Service Cards Section -->
-    <section id="services" class="py-16 sm:py-20 bg-gray-50">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-12">
-          <p class="text-brandRed font-bold uppercase tracking-wider text-xs sm:text-sm mb-2">How We Can Help</p>
-          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brandNavy mb-4">
-            Personal Injury &amp; Legal Referrals
+  <!-- SIX SERVICE BOXES (White cards, navy lettering, crimson red icons, soft shadows) -->
+  <section class="py-16 sm:py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-brandRed font-bold text-xs uppercase tracking-widest">Who We Help</span>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brandNavy mt-2 mb-3">
+          Cases We Connect You With
+        </h2>
+        <p class="text-gray-600 text-sm sm:text-base">
+          Focused personal injury referrals handled with care, speed, and discretion.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <div class="service-card bg-white rounded-2xl p-7 border border-gray-100 shadow-md">
+          <div class="w-12 h-12 rounded-xl bg-red-50 flex items-center justify-center mb-5">
+            <i class="fa-solid fa-car-burst text-brandRed text-xl" aria-hidden="true"></i>
+          </div>
+          <h3 class="text-lg font-bold text-brandNavy mb-2">Auto Accidents</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">
+            Car, motorcycle, and rideshare collisions requiring experienced local representation.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="service-card bg-white rounded-2xl p-7 border border-gray-100 shadow-md">
+          <div class="w-12 h-12 rounded-xl bg-red-50 flex items-center justify-center mb-5">
+            <i class="fa-solid fa-truck-fast text-brandRed text-xl" aria-hidden="true"></i>
+          </div>
+          <h3 class="text-lg font-bold text-brandNavy mb-2">Truck &amp; Commercial</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">
+            Serious crashes involving 18-wheelers, delivery vans, or commercial fleets.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="service-card bg-white rounded-2xl p-7 border border-gray-100 shadow-md">
+          <div class="w-12 h-12 rounded-xl bg-red-50 flex items-center justify-center mb-5">
+            <i class="fa-solid fa-person-falling text-brandRed text-xl" aria-hidden="true"></i>
+          </div>
+          <h3 class="text-lg font-bold text-brandNavy mb-2">Slip &amp; Fall</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">
+            Unsafe property conditions resulting in preventable falls or injuries.
+          </p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="service-card bg-white rounded-2xl p-7 border border-gray-100 shadow-md">
+          <div class="w-12 h-12 rounded-xl bg-red-50 flex items-center justify-center mb-5">
+            <i class="fa-solid fa-helmet-safety text-brandRed text-xl" aria-hidden="true"></i>
+          </div>
+          <h3 class="text-lg font-bold text-brandNavy mb-2">Workplace Injuries</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">
+            Construction and on-the-job accidents where your rights need protection.
+          </p>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="service-card bg-white rounded-2xl p-7 border border-gray-100 shadow-md">
+          <div class="w-12 h-12 rounded-xl bg-red-50 flex items-center justify-center mb-5">
+            <i class="fa-solid fa-notes-medical text-brandRed text-xl" aria-hidden="true"></i>
+          </div>
+          <h3 class="text-lg font-bold text-brandNavy mb-2">Catastrophic Injury</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">
+            Severe, life-altering injuries demanding dedicated legal advocacy.
+          </p>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="service-card bg-white rounded-2xl p-7 border border-gray-100 shadow-md">
+          <div class="w-12 h-12 rounded-xl bg-red-50 flex items-center justify-center mb-5">
+            <i class="fa-solid fa-scale-balanced text-brandRed text-xl" aria-hidden="true"></i>
+          </div>
+          <h3 class="text-lg font-bold text-brandNavy mb-2">Wrongful Death</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">
+            Compassionate referrals for families seeking justice after a tragic loss.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS (Placed BEFORE Meet Our Team) -->
+  <section id="how-it-works" class="py-16 sm:py-20 bg-white scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-brandRed font-bold text-xs uppercase tracking-widest">Simple Process</span>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brandNavy mt-2 mb-3">
+          How It Works
+        </h2>
+        <p class="text-gray-600 text-sm sm:text-base">
+          Three straightforward steps to connect you with the right legal team.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+        <!-- Step 1 -->
+        <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100 text-center shadow-sm">
+          <div class="w-14 h-14 mx-auto rounded-full bg-brandNavy text-white font-extrabold text-xl flex items-center justify-center mb-5 shadow-md">
+            1
+          </div>
+          <h3 class="text-lg font-bold text-brandNavy mb-2">Reach Out</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">
+            Call us directly or submit your name, phone, and email in our quick contact form.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100 text-center shadow-sm">
+          <div class="w-14 h-14 mx-auto rounded-full bg-brandRed text-white font-extrabold text-xl flex items-center justify-center mb-5 shadow-md">
+            2
+          </div>
+          <h3 class="text-lg font-bold text-brandNavy mb-2">Personal Match</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">
+            Our team reviews your needs and matches you with a vetted attorney suited to your situation.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100 text-center shadow-sm">
+          <div class="w-14 h-14 mx-auto rounded-full bg-brandNavy text-white font-extrabold text-xl flex items-center justify-center mb-5 shadow-md">
+            3
+          </div>
+          <h3 class="text-lg font-bold text-brandNavy mb-2">Move Forward</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">
+            Speak directly with your matched attorney to review your options—no upfront fee.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUR COMMITMENT (Original Red, Navy & White only + Lightened handshake background) -->
+  <section id="commitment" class="relative py-20 sm:py-24 overflow-hidden scroll-mt-20">
+    <!-- Handshake background image with lighter navy scrim -->
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&amp;fit=crop&amp;w=1600&amp;q=80"
+        onerror="this.style.display='none'"
+        alt="Trusted partnership handshake"
+        class="w-full h-full object-cover object-center"
+      />
+      <div class="absolute inset-0 bg-[#27376c]/65"></div>
+    </div>
+
+    <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+      <span class="inline-block bg-brandRed text-white font-bold text-xs uppercase tracking-widest px-4 py-1.5 rounded-full mb-5 shadow-md">
+        Our Commitment
+      </span>
+      <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight mb-5">
+        Real People. Trusted Referrals. Zero Pressure.
+      </h2>
+      <p class="text-base sm:text-lg text-white/95 leading-relaxed max-w-2xl mx-auto mb-8">
+        We treat every caller with honesty, respect, and urgency—connecting you with legal professionals who put your recovery first.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-6 text-sm font-semibold">
+        <span class="flex items-center gap-2">
+          <i class="fa-solid fa-circle-check text-brandRed" aria-hidden="true"></i>
+          100% Confidential
+        </span>
+        <span class="flex items-center gap-2">
+          <i class="fa-solid fa-circle-check text-brandRed" aria-hidden="true"></i>
+          No Upfront Cost
+        </span>
+        <span class="flex items-center gap-2">
+          <i class="fa-solid fa-circle-check text-brandRed" aria-hidden="true"></i>
+          Multilingual Support
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEET OUR TEAM (Unified navy gradient backgrounds, Name above Title, no pink pills) -->
+  <section id="team" class="py-16 sm:py-20 bg-gray-50 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-brandRed font-bold text-xs uppercase tracking-widest">Dedicated Leadership</span>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brandNavy mt-2 mb-3">
+          Meet Our Team.
+        </h2>
+        <p class="text-gray-600 text-sm sm:text-base">
+          Real people ready to listen and guide you to the right attorney.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Team Member 1: Sameer -->
+        <article class="bg-white rounded-2xl overflow-hidden shadow-md border border-gray-100 flex flex-col">
+          <div class="team-portrait-frame aspect-[4/5] overflow-hidden relative flex items-end justify-center">
+            <img
+              src="sameer.jpeg"
+              data-fallbacks="sameer.jpg,sameer.png"
+              onerror="handleTeamFallback(this, 'S')"
+              alt="Sameer"
+              class="team-portrait-img w-full h-full object-cover object-top scale-105"
+            />
+          </div>
+          <div class="p-6 text-center">
+            <h3 class="text-xl font-extrabold text-brandNavy">Sameer</h3>
+            <p class="text-sm font-semibold text-brandRed mt-1">Founder &amp; Managing Director</p>
+            <p class="text-sm text-gray-600 mt-3 leading-relaxed">
+              Dedicated to building a transparent referral network that connects injured individuals with proven legal counsel.
+            </p>
+          </div>
+        </article>
+
+        <!-- Team Member 2: Jewel -->
+        <article class="bg-white rounded-2xl overflow-hidden shadow-md border border-gray-100 flex flex-col">
+          <div class="team-portrait-frame aspect-[4/5] overflow-hidden relative flex items-end justify-center">
+            <img
+              src="jewel.jpeg"
+              data-fallbacks="jewel.jpg,jewel.png"
+              onerror="handleTeamFallback(this, 'J')"
+              alt="Jewel"
+              class="team-portrait-img w-full h-full object-cover object-[50%_18%] scale-110"
+            />
+          </div>
+          <div class="p-6 text-center">
+            <h3 class="text-xl font-extrabold text-brandNavy">Jewel</h3>
+            <p class="text-sm font-semibold text-brandRed mt-1">Client Intake Director</p>
+            <p class="text-sm text-gray-600 mt-3 leading-relaxed">
+              Ensures every caller receives prompt, compassionate support from the very first conversation through attorney placement.
+            </p>
+          </div>
+        </article>
+
+        <!-- Team Member 3: Sofia -->
+        <article class="bg-white rounded-2xl overflow-hidden shadow-md border border-gray-100 flex flex-col">
+          <div class="team-portrait-frame aspect-[4/5] overflow-hidden relative flex items-end justify-center">
+            <img
+              src="sofia.jpeg"
+              data-fallbacks="sofia.jpg,sofia.png"
+              onerror="handleTeamFallback(this, 'S')"
+              alt="Sofia"
+              class="team-portrait-img w-full h-full object-cover object-top scale-105"
+            />
+          </div>
+          <div class="p-6 text-center">
+            <h3 class="text-xl font-extrabold text-brandNavy">Sofia</h3>
+            <p class="text-sm font-semibold text-brandRed mt-1">Referral Coordinator</p>
+            <p class="text-sm text-gray-600 mt-3 leading-relaxed">
+              Coordinates seamless matches between clients and our nationwide network of trusted personal injury attorneys.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT US / STREAMLINED 3-FIELD INTAKE FORM -->
+  <section id="contact" class="py-16 sm:py-20 bg-white scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <!-- Contact Information Card -->
+        <div class="lg:col-span-5 bg-brandNavy text-white rounded-3xl p-8 sm:p-10 shadow-xl">
+          <span class="text-brandRed font-bold text-xs uppercase tracking-widest">Contact Us</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-2 mb-4">
+            Speak With Our Team Today
           </h2>
-          <p class="text-gray-700 text-sm sm:text-base">
-            We match you with vetted, experienced attorneys ready to protect your rights.
+          <p class="text-white/85 text-sm sm:text-base leading-relaxed mb-8">
+            Reach out by phone or leave your details and we will follow up promptly.
           </p>
-        </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          <!-- Card 1 -->
-          <div class="bg-white rounded-2xl p-7 shadow-soft border border-gray-100 hover:shadow-card transition">
-            <div class="w-12 h-12 rounded-xl bg-red-50 flex items-center justify-center mb-5">
-              <i class="fa-solid fa-car-burst text-brandRed text-2xl"></i>
-            </div>
-            <h3 class="text-lg font-bold text-brandNavy mb-2">Auto &amp; Car Accidents</h3>
-            <p class="text-sm text-gray-600 leading-relaxed">
-              Injured in a collision? Connect with attorneys who fight for medical bills, lost wages, and fair settlements.
-            </p>
-          </div>
-
-          <!-- Card 2 -->
-          <div class="bg-white rounded-2xl p-7 shadow-soft border border-gray-100 hover:shadow-card transition">
-            <div class="w-12 h-12 rounded-xl bg-red-50 flex items-center justify-center mb-5">
-              <i class="fa-solid fa-truck text-brandRed text-2xl"></i>
-            </div>
-            <h3 class="text-lg font-bold text-brandNavy mb-2">Truck &amp; Commercial Accidents</h3>
-            <p class="text-sm text-gray-600 leading-relaxed">
-              Serious crashes involving semi-trucks or delivery fleets require dedicated legal teams with real resources.
-            </p>
-          </div>
-
-          <!-- Card 3 -->
-          <div class="bg-white rounded-2xl p-7 shadow-soft border border-gray-100 hover:shadow-card transition">
-            <div class="w-12 h-12 rounded-xl bg-red-50 flex items-center justify-center mb-5">
-              <i class="fa-solid fa-person-falling text-brandRed text-2xl"></i>
-            </div>
-            <h3 class="text-lg font-bold text-brandNavy mb-2">Slip &amp; Fall Injuries</h3>
-            <p class="text-sm text-gray-600 leading-relaxed">
-              Hurt due to unsafe property conditions? We refer you to premises liability professionals in your area.
-            </p>
-          </div>
-
-          <!-- Card 4 -->
-          <div class="bg-white rounded-2xl p-7 shadow-soft border border-gray-100 hover:shadow-card transition">
-            <div class="w-12 h-12 rounded-xl bg-red-50 flex items-center justify-center mb-5">
-              <i class="fa-solid fa-motorcycle text-brandRed text-2xl"></i>
-            </div>
-            <h3 class="text-lg font-bold text-brandNavy mb-2">Motorcycle Accidents</h3>
-            <p class="text-sm text-gray-600 leading-relaxed">
-              Riders face unique road risks. Get paired with advocates who understand motorcycle injury claims.
-            </p>
-          </div>
-
-          <!-- Card 5 -->
-          <div class="bg-white rounded-2xl p-7 shadow-soft border border-gray-100 hover:shadow-card transition">
-            <div class="w-12 h-12 rounded-xl bg-red-50 flex items-center justify-center mb-5">
-              <i class="fa-solid fa-hard-hat text-brandRed text-2xl"></i>
-            </div>
-            <h3 class="text-lg font-bold text-brandNavy mb-2">Workplace Injuries</h3>
-            <p class="text-sm text-gray-600 leading-relaxed">
-              Hurt on the job? We help connect you with trusted workers’ compensation and injury attorneys.
-            </p>
-          </div>
-
-          <!-- Card 6 -->
-          <div class="bg-white rounded-2xl p-7 shadow-soft border border-gray-100 hover:shadow-card transition">
-            <div class="w-12 h-12 rounded-xl bg-red-50 flex items-center justify-center mb-5">
-              <i class="fa-solid fa-scale-balanced text-brandRed text-2xl"></i>
-            </div>
-            <h3 class="text-lg font-bold text-brandNavy mb-2">Wrongful Death &amp; Severe Injury</h3>
-            <p class="text-sm text-gray-600 leading-relaxed">
-              Compassionate, confidential referrals for families navigating catastrophic loss and complex claims.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Our Commitment Section (Lighter Handshake Background, Strict Navy/Red/White) -->
-    <section class="relative py-20 sm:py-24 overflow-hidden bg-brandNavy">
-      <div class="absolute inset-0">
-        <img
-          src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1600&q=80"
-          alt="Professional handshake representing trust"
-          class="w-full h-full object-cover object-center"
-          onerror="this.style.display='none';"
-        />
-        <div class="absolute inset-0 bg-[#27376c]/68"></div>
-      </div>
-
-      <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div class="bg-brandNavy/80 backdrop-blur-sm border border-white/20 rounded-3xl p-8 sm:p-12 shadow-2xl border-l-4 border-l-brandRed">
-          <p class="text-brandRed bg-white inline-block px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider mb-4">
-            Our Commitment Is Simple
-          </p>
-          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mb-5">
-            Fast Referrals. Trusted Professionals. Real Results.
-          </h2>
-          <p class="text-white text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
-            At Refer It All, we know every situation is personal. We listen first, protect your privacy, and connect you directly with a vetted attorney suited to your needs—at zero upfront cost to you.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- How It Works Section (Positioned BEFORE Meet Our Team) -->
-    <section id="how-it-works" class="py-16 sm:py-20 bg-white scroll-mt-20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-12">
-          <p class="text-brandRed font-bold uppercase tracking-wider text-xs sm:text-sm mb-2">Simple Process</p>
-          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brandNavy mb-4">
-            How Refer It All Works
-          </h2>
-          <p class="text-gray-700 text-sm sm:text-base">
-            Getting connected with the right legal help takes just three straightforward steps.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <!-- Step 1 -->
-          <div class="relative bg-gray-50 rounded-2xl p-8 border border-gray-200 text-center">
-            <div class="w-14 h-14 mx-auto rounded-full bg-brandNavy text-white font-extrabold text-xl flex items-center justify-center mb-5 shadow-md">
-              1
-            </div>
-            <h3 class="text-xl font-bold text-brandNavy mb-3">Reach Out</h3>
-            <p class="text-sm text-gray-600 leading-relaxed">
-              Call us directly or submit your name, phone, and email using our quick request form below.
-            </p>
-          </div>
-
-          <!-- Step 2 -->
-          <div class="relative bg-gray-50 rounded-2xl p-8 border border-gray-200 text-center">
-            <div class="w-14 h-14 mx-auto rounded-full bg-brandRed text-white font-extrabold text-xl flex items-center justify-center mb-5 shadow-md">
-              2
-            </div>
-            <h3 class="text-xl font-bold text-brandNavy mb-3">Get Matched</h3>
-            <p class="text-sm text-gray-600 leading-relaxed">
-              Our team reviews your needs and connects you with a trusted, vetted attorney in our network.
-            </p>
-          </div>
-
-          <!-- Step 3 -->
-          <div class="relative bg-gray-50 rounded-2xl p-8 border border-gray-200 text-center">
-            <div class="w-14 h-14 mx-auto rounded-full bg-brandNavy text-white font-extrabold text-xl flex items-center justify-center mb-5 shadow-md">
-              3
-            </div>
-            <h3 class="text-xl font-bold text-brandNavy mb-3">Move Forward</h3>
-            <p class="text-sm text-gray-600 leading-relaxed">
-              Speak confidentially with your matched professional about your options—with no upfront fee.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Meet Our Team Section (Unified Framing, No Pink Title Pills, Name First) -->
-    <section id="team" class="py-16 sm:py-20 bg-gray-50 scroll-mt-20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-12">
-          <p class="text-brandRed font-bold uppercase tracking-wider text-xs sm:text-sm mb-2">Dedicated Support</p>
-          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brandNavy mb-4">
-            Meet Our Team
-          </h2>
-          <p class="text-gray-700 text-sm sm:text-base">
-            Real people ready to guide you every step of the way.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
-          <!-- Team Member 1: Sameer -->
-          <div class="team-card bg-white rounded-2xl overflow-hidden shadow-soft border border-gray-100 text-center">
-            <div class="team-portrait-wrap aspect-[4/5]">
-              <img
-                src="sameer.jpg"
-                alt="Sameer"
-                class="team-portrait-img"
-                data-alt-src="sameer.jpg.jpeg"
-                onerror="handleTeamFallback(this, 'Sameer')"
-              />
-            </div>
-            <div class="p-6">
-              <h3 class="text-xl font-bold text-brandNavy">Sameer</h3>
-              <p class="text-sm font-medium text-brandRed mt-1">Founder &amp; Managing Director</p>
-            </div>
-          </div>
-
-          <!-- Team Member 2: Jewel -->
-          <div class="team-card bg-white rounded-2xl overflow-hidden shadow-soft border border-gray-100 text-center">
-            <div class="team-portrait-wrap aspect-[4/5]">
-              <img
-                src="jewel.jpg"
-                alt="Jewel"
-                class="team-portrait-img"
-                data-alt-src="jewel.jpg.jpeg"
-                onerror="handleTeamFallback(this, 'Jewel')"
-              />
-            </div>
-            <div class="p-6">
-              <h3 class="text-xl font-bold text-brandNavy">Jewel</h3>
-              <p class="text-sm font-medium text-brandRed mt-1">Senior Referral Specialist</p>
-            </div>
-          </div>
-
-          <!-- Team Member 3: Sofia -->
-          <div class="team-card bg-white rounded-2xl overflow-hidden shadow-soft border border-gray-100 text-center sm:col-span-2 lg:col-span-1 max-w-sm mx-auto sm:max-w-none w-full">
-            <div class="team-portrait-wrap aspect-[4/5]">
-              <img
-                src="sofia.jpg"
-                alt="Sofia"
-                class="team-portrait-img"
-                data-alt-src="sofia.jpg.jpeg"
-                onerror="handleTeamFallback(this, 'Sofia')"
-              />
-            </div>
-            <div class="p-6">
-              <h3 class="text-xl font-bold text-brandNavy">Sofia</h3>
-              <p class="text-sm font-medium text-brandRed mt-1">Client Relations Coordinator</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact Us / Simplified 3-Field Intake Form Section -->
-    <section id="contact" class="py-16 sm:py-20 bg-white scroll-mt-20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-12">
-          <p class="text-brandRed font-bold uppercase tracking-wider text-xs sm:text-sm mb-2">Free Consultation Referral</p>
-          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brandNavy mb-4">
-            Contact Us Today
-          </h2>
-          <p class="text-gray-700 text-sm sm:text-base">
-            Leave your contact information and a member of our team will reach out promptly.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <!-- Intake Form Card (ONLY Full Name, Phone Number, Email Address) -->
-          <div class="lg:col-span-7 bg-gray-50 rounded-2xl p-6 sm:p-10 border border-gray-200 shadow-soft">
-            <form id="referral-form" class="space-y-5" novalidate>
+          <div class="space-y-6 text-sm">
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-phone-volume text-brandRed text-lg" aria-hidden="true"></i>
+              </div>
               <div>
-                <label for="fullName" class="block text-sm font-bold text-brandNavy mb-2">
+                <p class="text-white/70 text-xs uppercase font-semibold tracking-wider">Call Now</p>
+                <a href="tel:+18005550199" class="text-lg font-bold hover:text-white/85 transition-colors">
+                  (800) 555-0199
+                </a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-envelope text-brandRed text-lg" aria-hidden="true"></i>
+              </div>
+              <div>
+                <p class="text-white/70 text-xs uppercase font-semibold tracking-wider">Email</p>
+                <a href="mailto:info@referitall.com" class="font-semibold hover:text-white/85 transition-colors break-all">
+                  info@referitall.com
+                </a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+                <i class="fa-regular fa-clock text-brandRed text-lg" aria-hidden="true"></i>
+              </div>
+              <div>
+                <p class="text-white/70 text-xs uppercase font-semibold tracking-wider">Business Hours</p>
+                <p class="font-semibold">Mon–Fri: 9:00 AM – 6:00 PM ET (Florida Time)</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-globe text-brandRed text-lg" aria-hidden="true"></i>
+              </div>
+              <div>
+                <p class="text-white/70 text-xs uppercase font-semibold tracking-wider">Languages</p>
+                <p class="font-semibold">English, Spanish, Arabic &amp; Portuguese</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Streamlined Intake Form (ONLY 3 fields: Full Name, Phone Number, Email Address) -->
+        <div class="lg:col-span-7 bg-gray-50 rounded-3xl p-8 sm:p-10 border border-gray-200 shadow-sm">
+          <div id="formContainer">
+            <h3 class="text-xl sm:text-2xl font-extrabold text-brandNavy mb-2">Request a Free Referral</h3>
+            <p class="text-gray-600 text-sm mb-6">Enter your contact information below and we will reach out shortly.</p>
+
+            <!-- Inline Error Message Box -->
+            <div id="formError" class="hidden mb-5 bg-red-50 border border-red-200 text-brandRed text-sm font-medium rounded-xl px-4 py-3"></div>
+
+            <form id="referralForm" novalidate class="space-y-5">
+              <div>
+                <label for="fullName" class="block text-sm font-bold text-brandNavy mb-1.5">
                   Full Name <span class="text-brandRed">*</span>
                 </label>
                 <input
-                  type="text"
                   id="fullName"
                   name="fullName"
+                  type="text"
                   required
-                  placeholder="Enter your full name"
-                  class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3.5 text-sm text-black placeholder-gray-400 focus:border-brandNavy focus:ring-2 focus:ring-brandNavy/20 focus:outline-none transition"
+                  placeholder="Your full name"
+                  class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3.5 text-sm text-brandBlack placeholder-gray-400 focus:border-brandNavy focus:outline-none focus:ring-2 focus:ring-brandNavy/20"
                 />
               </div>
 
               <div>
-                <label for="phone" class="block text-sm font-bold text-brandNavy mb-2">
+                <label for="phone" class="block text-sm font-bold text-brandNavy mb-1.5">
                   Phone Number <span class="text-brandRed">*</span>
                 </label>
                 <input
-                  type="tel"
                   id="phone"
                   name="phone"
+                  type="tel"
                   required
                   placeholder="(555) 123-4567"
-                  class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3.5 text-sm text-black placeholder-gray-400 focus:border-brandNavy focus:ring-2 focus:ring-brandNavy/20 focus:outline-none transition"
+                  class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3.5 text-sm text-brandBlack placeholder-gray-400 focus:border-brandNavy focus:outline-none focus:ring-2 focus:ring-brandNavy/20"
                 />
               </div>
 
               <div>
-                <label for="email" class="block text-sm font-bold text-brandNavy mb-2">
+                <label for="email" class="block text-sm font-bold text-brandNavy mb-1.5">
                   Email Address <span class="text-brandRed">*</span>
                 </label>
                 <input
-                  type="email"
                   id="email"
                   name="email"
+                  type="email"
                   required
                   placeholder="you@example.com"
-                  class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3.5 text-sm text-black placeholder-gray-400 focus:border-brandNavy focus:ring-2 focus:ring-brandNavy/20 focus:outline-none transition"
+                  class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3.5 text-sm text-brandBlack placeholder-gray-400 focus:border-brandNavy focus:outline-none focus:ring-2 focus:ring-brandNavy/20"
                 />
               </div>
 
-              <!-- Error Banner -->
-              <div id="form-error" class="hidden rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-sm text-brandRed font-medium"></div>
-
               <button
                 type="submit"
-                class="w-full bg-brandRed hover:bg-brandRedDark text-white font-bold text-base py-4 rounded-xl shadow-lg transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2"
+                class="w-full bg-brandRed hover:bg-brandRedDark text-white font-bold text-base py-4 rounded-xl shadow-md transition-all flex items-center justify-center gap-2"
               >
-                <i class="fa-solid fa-paper-plane"></i>
-                Request My Free Referral
+                <span>Submit Referral Request</span>
+                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
               </button>
-
-              <p class="text-xs text-center text-gray-500 pt-1">
-                100% confidential. No obligation and no upfront fees.
-              </p>
             </form>
-
-            <!-- Confirmation Receipt Box -->
-            <div id="confirmation-box" class="hidden mt-6 bg-white rounded-2xl border-2 border-brandNavy p-6 sm:p-8 shadow-md">
-              <div class="flex items-center gap-3 mb-4">
-                <div class="w-11 h-11 rounded-full bg-brandNavy text-white flex items-center justify-center shrink-0">
-                  <i class="fa-solid fa-check text-lg"></i>
-                </div>
-                <div>
-                  <h3 class="text-lg font-extrabold text-brandNavy">Request Received</h3>
-                  <p class="text-xs text-gray-500">Thank you for contacting Refer It All.</p>
-                </div>
-              </div>
-
-              <div class="bg-gray-50 rounded-xl p-4 space-y-2 text-sm border border-gray-200 mb-5">
-                <div class="flex justify-between gap-2">
-                  <span class="font-semibold text-gray-600">Reference ID:</span>
-                  <span id="summary-ref" class="font-bold text-brandRed"></span>
-                </div>
-                <div class="flex justify-between gap-2">
-                  <span class="font-semibold text-gray-600">Name:</span>
-                  <span id="summary-name" class="font-bold text-brandNavy text-right"></span>
-                </div>
-                <div class="flex justify-between gap-2">
-                  <span class="font-semibold text-gray-600">Phone:</span>
-                  <span id="summary-phone" class="font-bold text-brandNavy text-right"></span>
-                </div>
-                <div class="flex justify-between gap-2">
-                  <span class="font-semibold text-gray-600">Email:</span>
-                  <span id="summary-email" class="font-bold text-brandNavy text-right break-all"></span>
-                </div>
-              </div>
-
-              <div class="flex flex-col sm:flex-row gap-3">
-                <a
-                  id="mailto-link"
-                  href="#"
-                  class="flex-1 inline-flex items-center justify-center gap-2 bg-brandNavy hover:bg-brandNavyDark text-white font-bold text-sm py-3 px-4 rounded-xl transition"
-                >
-                  <i class="fa-solid fa-envelope"></i>
-                  Send via Email App
-                </a>
-                <button
-                  type="button"
-                  id="reset-form-btn"
-                  class="inline-flex items-center justify-center gap-2 bg-gray-100 hover:bg-gray-200 text-brandNavy font-bold text-sm py-3 px-4 rounded-xl transition"
-                >
-                  New Request
-                </button>
-              </div>
-            </div>
           </div>
 
-          <!-- Side Contact Info Card -->
-          <div class="lg:col-span-5 bg-brandNavy text-white rounded-2xl p-8 sm:p-10 shadow-card">
-            <h3 class="text-2xl font-extrabold mb-3">Speak With Us Directly</h3>
-            <p class="text-white/85 text-sm leading-relaxed mb-8">
-              Prefer to talk right away? Our referral specialists are here to listen and help you take the next step.
+          <!-- Confirmation Receipt Card (3 fields only) -->
+          <div id="receiptCard" class="hidden text-center py-6">
+            <div class="w-16 h-16 mx-auto rounded-full bg-green-100 text-green-700 flex items-center justify-center text-2xl mb-4">
+              <i class="fa-solid fa-check" aria-hidden="true"></i>
+            </div>
+            <h3 class="text-2xl font-extrabold text-brandNavy mb-2">Request Ready!</h3>
+            <p class="text-sm text-gray-600 mb-6">
+              Thank you for contacting Refer It All. Here is a summary of your request:
             </p>
-
-            <div class="space-y-6">
-              <div class="flex items-start gap-4">
-                <div class="w-11 h-11 rounded-xl bg-brandRed flex items-center justify-center shrink-0">
-                  <i class="fa-solid fa-phone-volume text-white"></i>
-                </div>
-                <div>
-                  <p class="text-xs uppercase tracking-wider text-white/70 font-semibold">Phone</p>
-                  <a href="tel:8005550199" class="text-xl font-extrabold hover:underline block">(800) 555-0199</a>
-                  <a href="tel:8005550199" class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-brandRed hover:bg-brandRedDark px-3 py-1 rounded-md mt-2 transition">
-                    <i class="fa-solid fa-phone"></i> Call Now
-                  </a>
-                </div>
-              </div>
-
-              <div class="flex items-start gap-4">
-                <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
-                  <i class="fa-solid fa-envelope text-brandRed"></i>
-                </div>
-                <div>
-                  <p class="text-xs uppercase tracking-wider text-white/70 font-semibold">Email</p>
-                  <a href="mailto:info@referitall.com" class="text-base font-semibold hover:underline break-all">info@referitall.com</a>
-                </div>
-              </div>
-
-              <div class="flex items-start gap-4">
-                <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
-                  <i class="fa-regular fa-clock text-brandRed"></i>
-                </div>
-                <div>
-                  <p class="text-xs uppercase tracking-wider text-white/70 font-semibold">Business Hours</p>
-                  <p class="text-sm font-semibold">Mon–Fri: 9:00 AM – 6:00 PM ET (Florida Time)</p>
-                </div>
-              </div>
-
-              <div class="flex items-start gap-4">
-                <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
-                  <i class="fa-solid fa-globe text-brandRed"></i>
-                </div>
-                <div>
-                  <p class="text-xs uppercase tracking-wider text-white/70 font-semibold">Languages</p>
-                  <p class="text-sm font-semibold">English, Spanish, Arabic &amp; Portuguese</p>
-                </div>
-              </div>
+            <div class="bg-white rounded-2xl border border-gray-200 p-5 text-left text-sm space-y-2.5 max-w-md mx-auto mb-6">
+              <p><span class="font-bold text-brandNavy">Reference ID:</span> <span id="summaryRef" class="text-gray-700"></span></p>
+              <p><span class="font-bold text-brandNavy">Full Name:</span> <span id="summaryName" class="text-gray-700"></span></p>
+              <p><span class="font-bold text-brandNavy">Phone Number:</span> <span id="summaryPhone" class="text-gray-700"></span></p>
+              <p><span class="font-bold text-brandNavy">Email Address:</span> <span id="summaryEmail" class="text-gray-700"></span></p>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+              <a
+                id="mailtoBtn"
+                href="#"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brandNavy hover:bg-brandNavyDark text-white font-bold text-sm px-6 py-3 rounded-xl transition-all"
+              >
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                <span>Send via Email App</span>
+              </a>
+              <button
+                id="newRequestBtn"
+                type="button"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-gray-100 border border-gray-300 text-brandNavy font-semibold text-sm px-6 py-3 rounded-xl transition-all"
+              >
+                Submit Another
+              </button>
             </div>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- FAQ Accordion Section -->
-    <section id="faq" class="py-16 sm:py-20 bg-gray-50 border-t border-gray-200">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-12">
-          <p class="text-brandRed font-bold uppercase tracking-wider text-xs sm:text-sm mb-2">Common Questions</p>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-brandNavy">
-            Frequently Asked Questions
-          </h2>
-        </div>
-
-        <div class="space-y-4">
-          <!-- FAQ 1 -->
-          <div class="faq-item bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-            <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-brandNavy hover:bg-gray-50 transition">
-              <span>Is there a fee to use Refer It All?</span>
-              <i class="fa-solid fa-chevron-down faq-icon text-brandRed transition-transform duration-300 shrink-0"></i>
-            </button>
-            <div class="faq-content px-6">
-              <p class="pb-5 text-sm text-gray-600 leading-relaxed">
-                No. Our referral service is completely free and confidential. There are no upfront fees or obligations when you reach out to us.
-              </p>
-            </div>
-          </div>
-
-          <!-- FAQ 2 -->
-          <div class="faq-item bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-            <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-brandNavy hover:bg-gray-50 transition">
-              <span>What languages does your team speak?</span>
-              <i class="fa-solid fa-chevron-down faq-icon text-brandRed transition-transform duration-300 shrink-0"></i>
-            </button>
-            <div class="faq-content px-6">
-              <p class="pb-5 text-sm text-gray-600 leading-relaxed">
-                We proudly assist clients in English, Spanish, Arabic, and Portuguese so you can communicate comfortably throughout the process.
-              </p>
-            </div>
-          </div>
-
-          <!-- FAQ 3 -->
-          <div class="faq-item bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-            <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-brandNavy hover:bg-gray-50 transition">
-              <span>Do you offer referrals outside of Florida?</span>
-              <i class="fa-solid fa-chevron-down faq-icon text-brandRed transition-transform duration-300 shrink-0"></i>
-            </button>
-            <div class="faq-content px-6">
-              <p class="pb-5 text-sm text-gray-600 leading-relaxed">
-                Yes! While our office operates on Florida Time (ET), our referral network covers all 50 U.S. states and Washington, D.C.
-              </p>
-            </div>
-          </div>
-
-          <!-- FAQ 4 -->
-          <div class="faq-item bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-            <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-brandNavy hover:bg-gray-50 transition">
-              <span>How quickly will someone contact me?</span>
-              <i class="fa-solid fa-chevron-down faq-icon text-brandRed transition-transform duration-300 shrink-0"></i>
-            </button>
-            <div class="faq-content px-6">
-              <p class="pb-5 text-sm text-gray-600 leading-relaxed">
-                During business hours (Mon–Fri, 9:00 AM – 6:00 PM ET), our team responds promptly—often the same business day.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Dark Navy Footer (#27376c) -->
-  <footer class="bg-brandNavy text-white pt-14 pb-10 border-t-4 border-brandRed">
+  <!-- DARK NAVY FOOTER -->
+  <footer class="bg-brandNavyDark text-white pt-14 pb-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-white/15">
-        <!-- Brand / Logo Box -->
-        <div>
-          <div class="bg-white rounded-xl p-3 inline-flex items-center mb-4 shadow">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/15">
+        <!-- Brand Logo in Crisp Rounded White Container -->
+        <div class="md:col-span-5">
+          <div class="inline-block bg-white rounded-2xl px-4 py-2.5 shadow-md mb-4">
             <img
               src="image0.jpeg"
+              data-fallbacks="logo.jpeg,logo.jpg,logo.png"
+              onerror="handleImgFallback(this)"
               alt="Refer It All Logo"
               class="h-10 w-auto object-contain"
-              data-fallback-step="0"
-              onerror="handleFooterLogoFallback(this)"
             />
-            <span class="hidden font-serif font-bold text-xl tracking-tight leading-none px-1" id="footer-logo-fallback">
-              <span class="text-brandNavy">Refer</span><span class="text-brandRed">It all</span>
-            </span>
           </div>
-          <p class="text-sm text-white/80 leading-relaxed">
-            Connecting people with trusted legal professionals nationwide with care, privacy, and zero upfront cost.
+          <p class="text-white/80 text-sm leading-relaxed max-w-sm">
+            Connecting people with trusted personal injury attorneys with care, confidentiality, and zero upfront fees.
+          </p>
+          <p class="text-white/90 text-xs font-semibold mt-4">
+            <i class="fa-solid fa-globe text-brandRed mr-1.5" aria-hidden="true"></i>
+            Languages: English, Spanish, Arabic &amp; Portuguese
           </p>
         </div>
 
-        <!-- Quick Links (No Services Link) -->
-        <div>
-          <h4 class="font-bold text-base mb-4 text-white">Navigation</h4>
+        <!-- Quick Links -->
+        <div class="md:col-span-3">
+          <h4 class="font-bold text-sm uppercase tracking-wider text-white mb-4">Quick Links</h4>
           <ul class="space-y-2.5 text-sm text-white/80">
-            <li><a href="#how-it-works" class="hover:text-white transition">How It Works</a></li>
-            <li><a href="#team" class="hover:text-white transition">Meet Our Team</a></li>
-            <li><a href="#contact" class="hover:text-white transition">Contact Us</a></li>
-            <li><a href="#faq" class="hover:text-white transition">FAQ</a></li>
+            <li><a href="#how-it-works" class="hover:text-white transition-colors">How It Works</a></li>
+            <li><a href="#commitment" class="hover:text-white transition-colors">Our Commitment</a></li>
+            <li><a href="#team" class="hover:text-white transition-colors">Meet Our Team</a></li>
+            <li><a href="#contact" class="hover:text-white transition-colors">Contact Us</a></li>
           </ul>
         </div>
 
-        <!-- Hours & Languages -->
-        <div>
-          <h4 class="font-bold text-base mb-4 text-white">Hours &amp; Languages</h4>
-          <p class="text-sm text-white/85 mb-2">
-            <strong>Hours:</strong> Mon–Fri, 9:00 AM – 6:00 PM ET (Florida Time)
-          </p>
-          <p class="text-sm text-white/85">
-            <strong>Languages:</strong> English, Spanish, Arabic &amp; Portuguese
-          </p>
-        </div>
-
         <!-- Contact & Social -->
-        <div>
-          <h4 class="font-bold text-base mb-4 text-white">Connect With Us</h4>
-          <a href="tel:8005550199" class="block text-base font-bold text-white hover:underline mb-1">(800) 555-0199</a>
-          <a href="mailto:info@referitall.com" class="block text-sm text-white/85 hover:underline mb-5">info@referitall.com</a>
+        <div class="md:col-span-4">
+          <h4 class="font-bold text-sm uppercase tracking-wider text-white mb-4">Connect With Us</h4>
+          <p class="text-sm text-white/85 mb-1">
+            <a href="tel:+18005550199" class="hover:text-white font-semibold">(800) 555-0199</a>
+          </p>
+          <p class="text-sm text-white/80 mb-5">
+            Mon–Fri: 9:00 AM – 6:00 PM ET (Florida Time)
+          </p>
 
           <div class="flex items-center gap-3">
-            <!-- TODO: Replace href with your real Facebook page URL -->
+            <!-- TODO: Replace with your live Refer It All Facebook page URL -->
             <a
               href="https://www.facebook.com/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Refer It All on Facebook"
-              class="w-10 h-10 rounded-full bg-white/10 hover:bg-brandRed flex items-center justify-center transition"
+              class="w-10 h-10 rounded-full bg-white/10 hover:bg-brandRed text-white flex items-center justify-center transition-colors"
             >
-              <i class="fa-brands fa-facebook-f text-white"></i>
+              <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
             </a>
-            <!-- TODO: Replace href with your real Instagram profile URL -->
+
+            <!-- TODO: Replace with your live Refer It All Instagram profile URL -->
             <a
               href="https://www.instagram.com/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Refer It All on Instagram"
-              class="w-10 h-10 rounded-full bg-white/10 hover:bg-brandRed flex items-center justify-center transition"
+              class="w-10 h-10 rounded-full bg-white/10 hover:bg-brandRed text-white flex items-center justify-center transition-colors"
             >
-              <i class="fa-brands fa-instagram text-white"></i>
+              <i class="fa-brands fa-instagram" aria-hidden="true"></i>
             </a>
           </div>
         </div>
       </div>
 
-      <div class="pt-6 text-center text-xs text-white/70 space-y-2">
-        <p>&copy; <span id="current-year"></span> Refer It All. All rights reserved.</p>
-        <p class="max-w-3xl mx-auto">
-          Refer It All is a referral service, not a law firm. Submitting information does not create an attorney-client relationship.
-        </p>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/60 text-center sm:text-left">
+        <p>&copy; <span id="currentYear"></span> Refer It All. All rights reserved.</p>
+        <p>Refer It All is a referral service, not a law firm, and does not provide legal advice.</p>
       </div>
     </div>
   </footer>
 
-  <!-- JavaScript -->
+  <!-- JAVASCRIPT -->
   <script>
-    // Logo Fallback Handlers (image0.jpeg -> logo.png -> logo.jpeg -> Wordmark)
-    function handleLogoFallback(img) {
-      const step = Number(img.getAttribute('data-fallback-step') || 0);
-      if (step === 0) {
-        img.setAttribute('data-fallback-step', '1');
-        img.src = 'logo.png';
-      } else if (step === 1) {
-        img.setAttribute('data-fallback-step', '2');
-        img.src = 'logo.jpeg';
+    /**
+     * Cycles through data-fallbacks image extensions (.jpeg -> .jpg -> .png)
+     * automatically if the primary asset is not found.
+     */
+    function handleImgFallback(img) {
+      const list = (img.dataset.fallbacks || '')
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
+      const index = parseInt(img.dataset.fallbackIndex || '0', 10);
+      if (index < list.length) {
+        img.dataset.fallbackIndex = String(index + 1);
+        img.src = list[index];
       } else {
-        img.classList.add('hidden');
-        const fallback = document.getElementById('header-logo-fallback');
-        if (fallback) {
-          fallback.classList.remove('hidden');
-          fallback.classList.add('flex');
+        img.onerror = null;
+      }
+    }
+
+    /**
+     * Fallback handler for team portraits that tries .jpg/.png first,
+     * then shows a clean monogram if no image file is present.
+     */
+    function handleTeamFallback(img, initial) {
+      const list = (img.dataset.fallbacks || '')
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
+      const index = parseInt(img.dataset.fallbackIndex || '0', 10);
+      if (index < list.length) {
+        img.dataset.fallbackIndex = String(index + 1);
+        img.src = list[index];
+      } else {
+        img.onerror = null;
+        img.style.display = 'none';
+        const parent = img.parentElement;
+        if (parent && !parent.querySelector('.team-monogram')) {
+          const badge = document.createElement('div');
+          badge.className = 'team-monogram w-24 h-24 rounded-full border-2 border-white/40 bg-white/10 text-white text-4xl font-extrabold flex items-center justify-center my-auto';
+          badge.textContent = initial;
+          parent.appendChild(badge);
         }
       }
     }
 
-    function handleFooterLogoFallback(img) {
-      const step = Number(img.getAttribute('data-fallback-step') || 0);
-      if (step === 0) {
-        img.setAttribute('data-fallback-step', '1');
-        img.src = 'logo.png';
-      } else if (step === 1) {
-        img.setAttribute('data-fallback-step', '2');
-        img.src = 'logo.jpeg';
-      } else {
-        img.classList.add('hidden');
-        const fallback = document.getElementById('footer-logo-fallback');
-        if (fallback) {
-          fallback.classList.remove('hidden');
-          fallback.classList.add('inline-block');
-        }
-      }
-    }
+    document.addEventListener('DOMContentLoaded', () => {
+      // Dynamic footer year
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-    // Team Portrait Fallback Handler (.jpg -> .jpg.jpeg -> placeholder)
-    function handleTeamFallback(img, name) {
-      if (!img.dataset.triedAlt) {
-        img.dataset.triedAlt = 'true';
-        img.src = img.getAttribute('data-alt-src');
-      } else {
-        img.src = `https://placehold.co/600x750/27376c/ffffff?text=${encodeURIComponent(name)}`;
-      }
-    }
-
-    // Set Current Year
-    document.getElementById('current-year').textContent = new Date().getFullYear();
-
-    // Mobile Menu Toggle
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const mobileMenuIcon = document.getElementById('mobile-menu-icon');
-
-    mobileMenuBtn.addEventListener('click', () => {
-      const isHidden = mobileMenu.classList.contains('hidden');
-      mobileMenu.classList.toggle('hidden');
-      mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
-      mobileMenuIcon.className = isHidden ? 'fa-solid fa-xmark text-xl' : 'fa-solid fa-bars text-xl';
-    });
-
-    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
-        mobileMenuBtn.setAttribute('aria-expanded', 'false');
-        mobileMenuIcon.className = 'fa-solid fa-bars text-xl';
-      });
-    });
-
-    // FAQ Accordion
-    document.querySelectorAll('.faq-toggle').forEach((button) => {
-      button.addEventListener('click', () => {
-        const item = button.closest('.faq-item');
-        const wasActive = item.classList.contains('active');
-        document.querySelectorAll('.faq-item').forEach((el) => el.classList.remove('active'));
-        if (!wasActive) {
-          item.classList.add('active');
-        }
-      });
-    });
-
-    // Simplified 3-Field Contact Form Handling (Full Name, Phone, Email)
-    const form = document.getElementById('referral-form');
-    const formError = document.getElementById('form-error');
-    const confirmationBox = document.getElementById('confirmation-box');
-    const resetFormBtn = document.getElementById('reset-form-btn');
-
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      formError.classList.add('hidden');
-
-      const fullName = document.getElementById('fullName').value.trim();
-      const phone = document.getElementById('phone').value.trim();
-      const email = document.getElementById('email').value.trim();
-
-      if (!fullName || !phone || !email) {
-        formError.textContent = 'Please fill out your full name, phone number, and email address.';
-        formError.classList.remove('hidden');
-        return;
+      // Mobile navigation toggle
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.toggle('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
       }
 
-      const refId = 'RIA-' + Math.floor(100000 + Math.random() * 900000);
+      // Streamlined 3-field form handling (Full Name, Phone Number, Email Address)
+      const form = document.getElementById('referralForm');
+      const formContainer = document.getElementById('formContainer');
+      const formError = document.getElementById('formError');
+      const receiptCard = document.getElementById('receiptCard');
+      const newRequestBtn = document.getElementById('newRequestBtn');
 
-      document.getElementById('summary-ref').textContent = refId;
-      document.getElementById('summary-name').textContent = fullName;
-      document.getElementById('summary-phone').textContent = phone;
-      document.getElementById('summary-email').textContent = email;
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          formError.classList.add('hidden');
 
-      const subject = encodeURIComponent(`New Referral Request (${refId}) - ${fullName}`);
-      const body = encodeURIComponent(
-        [
-          'REFER IT ALL — REFERRAL REQUEST',
-          `Reference ID: ${refId}`,
-          `Name: ${fullName}`,
-          `Phone: ${phone}`,
-          `Email: ${email}`
-        ].join('\n')
-      );
-      document.getElementById('mailto-link').href = `mailto:info@referitall.com?subject=${subject}&body=${body}`;
+          const fullName = document.getElementById('fullName').value.trim();
+          const phone = document.getElementById('phone').value.trim();
+          const email = document.getElementById('email').value.trim();
 
-      form.classList.add('hidden');
-      confirmationBox.classList.remove('hidden');
-    });
+          if (!fullName || !phone || !email) {
+            formError.textContent = 'Please complete your full name, phone number, and email address.';
+            formError.classList.remove('hidden');
+            return;
+          }
 
-    resetFormBtn.addEventListener('click', () => {
-      form.reset();
-      confirmationBox.classList.add('hidden');
-      form.classList.remove('hidden');
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            formError.textContent = 'Please enter a valid email address.';
+            formError.classList.remove('hidden');
+            return;
+          }
+
+          const refId = 'RIA-' + Math.floor(100000 + Math.random() * 900000);
+
+          document.getElementById('summaryRef').textContent = refId;
+          document.getElementById('summaryName').textContent = fullName;
+          document.getElementById('summaryPhone').textContent = phone;
+          document.getElementById('summaryEmail').textContent = email;
+
+          const subject = encodeURIComponent(`Refer It All — Referral Request (${refId})`);
+          const body = encodeURIComponent([
+            'REFER IT ALL — REFERRAL REQUEST',
+            `Reference ID: ${refId}`,
+            `Full Name: ${fullName}`,
+            `Phone Number: ${phone}`,
+            `Email Address: ${email}`,
+          ].join('\n'));
+
+          document.getElementById('mailtoBtn').href = `mailto:info@referitall.com?subject=${subject}&body=${body}`;
+
+          formContainer.classList.add('hidden');
+          receiptCard.classList.remove('hidden');
+        });
+      }
+
+      if (newRequestBtn) {
+        newRequestBtn.addEventListener('click', () => {
+          form.reset();
+          receiptCard.classList.add('hidden');
+          formContainer.classList.remove('hidden');
+        });
+      }
     });
   </script>
 </body>
