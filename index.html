@@ -6,13 +6,16 @@
   <title>Refer It All | Connecting People With Real Solutions — Nationwide Referral Network</title>
   <meta name="description" content="Whether you’re dealing with an accident, a legal concern, a medical need, or a general service request, our mission is to connect you with trusted specialists who provide real solutions across all 50 states and D.C." />
 
-  <!-- Tailwind CSS via CDN -->
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Montserrat (Regular 400 - ExtraBold 800) & Lora -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Google Fonts: Montserrat (400-800) & Playfair Display (for 'Refer It all' serif wordmark) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind Brand Configuration -->
   <script>
@@ -21,52 +24,34 @@
         extend: {
           fontFamily: {
             sans: ['Montserrat', 'sans-serif'],
-            display: ['Montserrat', 'sans-serif'],
-            serifLogo: ['Lora', 'Georgia', 'serif'],
+            serifLogo: ['"Playfair Display"', 'Georgia', 'serif'],
           },
           colors: {
             brandBlack: '#000000',
             brandNavy: '#27376c',
             brandNavyDark: '#192448',
-            brandNavyLight: '#34488a',
+            brandNavyLight: '#35498a',
             brandRed: '#ca242b',
-            brandRedHover: '#a81c22',
-            brandBlue: '#3B82F6',
-            surfaceGray: '#F4F6F9',
-            bodySlate: '#334155',
+            brandRedHover: '#a61c22',
+            brandSky: '#38BDF8',
           },
           boxShadow: {
             'card-elevated': '0 14px 35px -8px rgba(39, 55, 108, 0.16)',
-            'navy-card': '0 18px 40px -10px rgba(0, 0, 0, 0.38)',
-            'red-cta': '0 8px 22px -4px rgba(202, 36, 43, 0.42)',
+            'navy-card': '0 18px 40px -10px rgba(0, 0, 0, 0.35)',
+            'red-cta': '0 8px 22px -4px rgba(202, 36, 43, 0.45)',
           }
         }
       }
-    }
+    };
   </script>
 
   <style>
     body {
       font-family: 'Montserrat', sans-serif;
       font-weight: 400;
-      background-color: #FFFFFF;
-      color: #334155;
+      background-color: #ffffff;
+      color: #1e293b;
       overflow-x: hidden;
-    }
-
-    /* Custom scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #F4F6F9;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #94A3B8;
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #27376c;
     }
 
     /* Clean select arrow */
@@ -78,22 +63,22 @@
       background-size: 1.2em 1.2em;
     }
 
-    /* Hero layered backdrop featuring Sameer's office photo on the right */
+    /* Hero Banner featuring sameer-bg.jpg on the right behind a deep navy gradient */
     .hero-banner-bg {
       background:
-        linear-gradient(95deg, rgba(0, 0, 0, 0.92) 0%, rgba(39, 55, 108, 0.86) 46%, rgba(39, 55, 108, 0.35) 100%),
+        linear-gradient(95deg, rgba(39, 55, 108, 0.96) 0%, rgba(39, 55, 108, 0.88) 44%, rgba(39, 55, 108, 0.32) 100%),
         url('sameer-bg.jpg'),
         url('sameer.jpg'),
         url('sameer.jpg.jpeg'),
         url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1920&q=80');
       background-size: cover;
-      background-position: right 20%, right 20%, right 20%, right 20%, center;
+      background-position: right 20%;
     }
 
-    /* Commitment section backdrop with darkened navy/black overlay for crisp white text contrast */
+    /* Commitment Banner with high-opacity deep navy overlay for crisp readability */
     .commitment-banner-bg {
       background:
-        linear-gradient(180deg, rgba(0, 0, 0, 0.90) 0%, rgba(39, 55, 108, 0.92) 50%, rgba(0, 0, 0, 0.92) 100%),
+        linear-gradient(180deg, rgba(39, 55, 108, 0.95) 0%, rgba(25, 36, 72, 0.96) 100%),
         url('https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1920&q=80');
       background-size: cover;
       background-position: center;
@@ -102,25 +87,19 @@
 </head>
 <body class="antialiased selection:bg-brandRed selection:text-white">
 
-  <!-- ==================== 1. SPLIT TOP UTILITY HEADER BAR ==================== -->
+  <!-- ==================== 1. SPLIT TOP UTILITY BAR ==================== -->
   <div class="w-full bg-brandNavy text-white text-xs sm:text-[13px] font-medium border-b border-brandBlack">
-      
-      <!-- Left Deep Navy Social Block -->
+    <div class="max-w-full flex flex-col lg:flex-row">
+      <!-- Left Navy Social Block -->
       <div class="bg-brandNavy px-4 sm:px-6 py-2 flex items-center justify-between lg:justify-start gap-2.5 lg:w-56 shrink-0">
         <div class="flex items-center gap-2">
-          <!-- Crisp White Square Facebook Icon Button -->
           <a href="#contact" aria-label="Refer It All on Facebook"
             class="w-7 h-7 rounded-[4px] bg-white text-brandNavy hover:bg-brandRed hover:text-white flex items-center justify-center transition-colors shadow-sm">
-            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-              <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
-            </svg>
+            <i class="fa-brands fa-facebook-f text-xs"></i>
           </a>
-          <!-- Crisp White Square Instagram Icon Button -->
           <a href="#contact" aria-label="Refer It All on Instagram"
             class="w-7 h-7 rounded-[4px] bg-white text-brandNavy hover:bg-brandRed hover:text-white flex items-center justify-center transition-colors shadow-sm">
-            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-            </svg>
+            <i class="fa-brands fa-instagram text-xs"></i>
           </a>
         </div>
         <span class="lg:hidden text-[11px] font-semibold tracking-wide text-slate-200">
@@ -128,51 +107,37 @@
         </span>
       </div>
 
-      <!-- Right Bold Crimson Red Utility Bar -->
-      <div class="flex-1 bg-brandRed px-4 sm:px-6 py-2 flex flex-wrap items-center justify-center lg:justify-end gap-x-6 gap-y-1.5 text-white">
-        <!-- Email -->
+      <!-- Right Crimson Red Utility Block -->
+      <div class="flex-1 bg-brandRed px-4 sm:px-6 py-2 flex flex-wrap items-center justify-center lg:justify-end gap-x-5 gap-y-1.5 text-white">
         <a href="mailto:referitall247@gmail.com" class="inline-flex items-center gap-1.5 hover:underline">
-          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-          </svg>
+          <i class="fa-solid fa-envelope text-xs"></i>
           <span>referitall247@gmail.com</span>
         </a>
-
-        <!-- Hours -->
+        <span class="hidden sm:inline opacity-60">|</span>
         <span class="inline-flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-          </svg>
+          <i class="fa-regular fa-clock text-xs"></i>
           <span>Mon - Fri : 8am - 6pm</span>
         </span>
-
-        <!-- Coverage -->
-        <a href="#areas" class="hidden sm:inline-flex items-center gap-1.5 hover:underline" title="Nationwide coverage across all 50 states & Washington, D.C.">
-          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-          </svg>
-          <span>Nationwide — All 50 States &amp; D.C. <span class="opacity-90">(FL, NY, TX, GA, CA, IL, TN &amp; More)</span></span>
-        </a>
-
-        <!-- Phone -->
+        <span class="hidden md:inline opacity-60">|</span>
+        <span class="inline-flex items-center gap-1.5">
+          <i class="fa-solid fa-location-dot text-xs"></i>
+          <span>Nationwide — All 50 States &amp; D.C.</span>
+        </span>
+        <span class="hidden sm:inline opacity-60">|</span>
         <a href="tel:+12399897094" class="inline-flex items-center gap-1.5 font-semibold hover:underline">
-          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
-          </svg>
+          <i class="fa-solid fa-phone text-xs"></i>
           <span>+1 239 989 7094</span>
         </a>
       </div>
-
     </div>
   </div>
 
-  <!-- ==================== 2. MAIN STICKY NAVIGATION BAR & LOGO ==================== -->
-  <header class="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-sm">
+  <!-- ==================== 2. STICKY NAVIGATION HEADER ==================== -->
+  <header class="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20">
-        
-        <!-- Exact 'Refer It all' Logo Lockup (Supports uploaded logo.png with precision SVG fallback) -->
+
+        <!-- Custom 'Refer It all' Logo Lockup -->
         <a href="#home" class="flex items-center gap-2.5 group focus:outline-none">
           <img
             src="logo.png"
@@ -181,49 +146,40 @@
             onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');"
           />
           <div class="hidden flex items-center gap-2.5">
-            <!-- Metallic 3D Silver Sphere + Navy Ribbon 'R' & Red Scales of Justice Emblem -->
+            <!-- Glossy 3D Silver Sphere + Navy Ribbon 'R' + Red Scales of Justice -->
             <div class="w-12 h-12 shrink-0 drop-shadow-sm group-hover:scale-105 transition-transform">
               <svg viewBox="0 0 80 80" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
                 <defs>
-                  <radialGradient id="riaSphereSilver" cx="35%" cy="28%" r="72%">
-                    <stop offset="0%" stop-color="#FFFFFF"/>
-                    <stop offset="48%" stop-color="#E5E7EB"/>
-                    <stop offset="82%" stop-color="#9CA3AF"/>
-                    <stop offset="100%" stop-color="#6B7280"/>
+                  <radialGradient id="riaSphere" cx="35%" cy="28%" r="72%">
+                    <stop offset="0%" stop-color="#FFFFFF" />
+                    <stop offset="48%" stop-color="#E5E7EB" />
+                    <stop offset="82%" stop-color="#9CA3AF" />
+                    <stop offset="100%" stop-color="#6B7280" />
                   </radialGradient>
-                  <linearGradient id="riaNavyRibbon" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#3b529c"/>
-                    <stop offset="50%" stop-color="#27376c"/>
-                    <stop offset="100%" stop-color="#162042"/>
+                  <linearGradient id="riaRibbon" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#3b529c" />
+                    <stop offset="50%" stop-color="#27376c" />
+                    <stop offset="100%" stop-color="#162042" />
                   </linearGradient>
                 </defs>
-                <!-- 3D Silver Sphere -->
-                <circle cx="40" cy="40" r="35" fill="url(#riaSphereSilver)" stroke="#9CA3AF" stroke-width="1"/>
-                <!-- Subtle White Bottom-Right Highlight Swoosh -->
-                <path d="M22 65 Q45 71 63 53" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
-                <!-- Stylized Navy Ribbon 'R' Bowl & Leg -->
-                <path d="M27 22 C31 15, 55 14, 58 28 C60 39, 49 44, 37 44 L56 64 L47 64 L31 44 L31 61 L26 61 L26 24 C26 23, 26.5 22.5, 27 22 Z M32 23 L32 39 C43 39, 51 36, 50 28 C49 21, 39 20, 32 23 Z" fill="url(#riaNavyRibbon)"/>
-                <!-- Crimson Red (#ca242b) Scales of Justice Hanging on Left of 'R' Stem -->
+                <circle cx="40" cy="40" r="35" fill="url(#riaSphere)" stroke="#9CA3AF" stroke-width="1" />
+                <path d="M22 65 Q45 71 63 53" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.8" />
+                <path d="M27 22 C31 15, 55 14, 58 28 C60 39, 49 44, 37 44 L56 64 L47 64 L31 44 L31 61 L26 61 L26 24 C26 23, 26.5 22.5, 27 22 Z M32 23 L32 39 C43 39, 51 36, 50 28 C49 21, 39 20, 32 23 Z" fill="url(#riaRibbon)" />
                 <g fill="#ca242b" stroke="#ca242b">
-                  <!-- Top Finial & Vertical Pillar -->
-                  <circle cx="28.5" cy="24" r="2.2" stroke="none"/>
-                  <line x1="28.5" y1="25" x2="28.5" y2="57" stroke-width="2.2" stroke-linecap="round"/>
-                  <polygon points="25,58 32,58 28.5,54" stroke="none"/>
-                  <!-- Horizontal Balance Beam -->
-                  <path d="M16 36 Q28.5 33 41 36" fill="none" stroke-width="1.8" stroke-linecap="round"/>
-                  <!-- Left Scale Strings & Pan -->
-                  <line x1="16" y1="36" x2="12" y2="48" stroke-width="1"/>
-                  <line x1="16" y1="36" x2="20" y2="48" stroke-width="1"/>
-                  <path d="M10.5 48 Q16 54 21.5 48 Z" stroke="none"/>
-                  <!-- Right Scale Strings & Pan -->
-                  <line x1="41" y1="36" x2="37" y2="45" stroke-width="1"/>
-                  <line x1="41" y1="36" x2="45" y2="45" stroke-width="1"/>
-                  <path d="M35.5 45 Q41 51 46.5 45 Z" stroke="none"/>
+                  <circle cx="28.5" cy="24" r="2.2" stroke="none" />
+                  <line x1="28.5" y1="25" x2="28.5" y2="57" stroke-width="2.2" stroke-linecap="round" />
+                  <polygon points="25,58 32,58 28.5,54" stroke="none" />
+                  <path d="M16 36 Q28.5 33 41 36" fill="none" stroke-width="1.8" stroke-linecap="round" />
+                  <line x1="16" y1="36" x2="12" y2="48" stroke-width="1" />
+                  <line x1="16" y1="36" x2="20" y2="48" stroke-width="1" />
+                  <path d="M10.5 48 Q16 54 21.5 48 Z" stroke="none" />
+                  <line x1="41" y1="36" x2="37" y2="45" stroke-width="1" />
+                  <line x1="41" y1="36" x2="45" y2="45" stroke-width="1" />
+                  <path d="M35.5 45 Q41 51 46.5 45 Z" stroke="none" />
                 </g>
               </svg>
             </div>
-
-            <!-- Exact Editorial Serif Wordmark: 'Refer' (#27376c) + 'It all' (#ca242b) -->
+            <!-- Serif Brand Wordmark -->
             <div class="flex items-baseline tracking-tight leading-none select-none">
               <span class="font-serifLogo font-bold text-[27px] sm:text-[30px] text-brandNavy">Refer</span>
               <span class="font-serifLogo font-bold text-[27px] sm:text-[30px] text-brandRed ml-0.5">It all</span>
@@ -236,32 +192,22 @@
           <a href="#home" class="text-sm font-semibold text-brandNavy hover:text-brandRed transition-colors">Home</a>
           <a href="#about" class="text-sm font-semibold text-brandNavy hover:text-brandRed transition-colors">About</a>
           <a href="#services" class="text-sm font-semibold text-brandNavy hover:text-brandRed transition-colors">Services</a>
-          <a href="#areas" class="text-sm font-semibold text-brandNavy hover:text-brandRed transition-colors">Areas</a>
           <a href="#team" class="text-sm font-semibold text-brandNavy hover:text-brandRed transition-colors">Team</a>
           <a href="#contact" class="text-sm font-semibold text-brandNavy hover:text-brandRed transition-colors">Contact</a>
         </nav>
 
-        <!-- Desktop Solid Crimson Red CTA Button & Mobile Square Hamburger -->
+        <!-- Contact Us Button & Mobile Menu Toggle -->
         <div class="flex items-center gap-3">
           <a href="#contact"
             class="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[5px] text-sm font-bold text-white bg-brandRed hover:bg-brandRedHover shadow-red-cta transition-all">
             <span>Contact Us</span>
-            <span class="w-4 h-4 rounded-full bg-white text-brandRed flex items-center justify-center">
-              <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
-              </svg>
-            </span>
+            <i class="fa-solid fa-circle-arrow-right text-sm"></i>
           </a>
 
-          <!-- Mobile Hamburger Menu Button -->
           <button id="mobile-menu-btn" type="button" aria-label="Toggle Navigation Menu"
             class="md:hidden w-11 h-11 rounded-[6px] bg-white border-2 border-brandNavy text-brandNavy hover:bg-brandNavy hover:text-white flex items-center justify-center transition-colors focus:outline-none">
-            <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
-            </svg>
-            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-            </svg>
+            <i id="menu-icon-open" class="fa-solid fa-bars text-lg"></i>
+            <i id="menu-icon-close" class="fa-solid fa-xmark text-xl hidden"></i>
           </button>
         </div>
 
@@ -270,194 +216,145 @@
 
     <!-- Mobile Dropdown Navigation -->
     <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-6 space-y-1.5 shadow-xl">
-      <a href="#home" class="mobile-nav-link block px-4 py-2.5 rounded-[6px] text-base font-semibold text-brandNavy hover:bg-surfaceGray hover:text-brandRed">Home</a>
-      <a href="#about" class="mobile-nav-link block px-4 py-2.5 rounded-[6px] text-base font-semibold text-brandNavy hover:bg-surfaceGray hover:text-brandRed">About</a>
-      <a href="#services" class="mobile-nav-link block px-4 py-2.5 rounded-[6px] text-base font-semibold text-brandNavy hover:bg-surfaceGray hover:text-brandRed">Services</a>
-      <a href="#areas" class="mobile-nav-link block px-4 py-2.5 rounded-[6px] text-base font-semibold text-brandNavy hover:bg-surfaceGray hover:text-brandRed">Areas (50 States + D.C.)</a>
-      <a href="#team" class="mobile-nav-link block px-4 py-2.5 rounded-[6px] text-base font-semibold text-brandNavy hover:bg-surfaceGray hover:text-brandRed">Know Our Experts</a>
-      <a href="#contact" class="mobile-nav-link block px-4 py-2.5 rounded-[6px] text-base font-semibold text-brandNavy hover:bg-surfaceGray hover:text-brandRed">Contact</a>
+      <a href="#home" class="mobile-nav-link block px-4 py-2.5 rounded-[6px] text-base font-semibold text-brandNavy hover:bg-slate-100 hover:text-brandRed">Home</a>
+      <a href="#about" class="mobile-nav-link block px-4 py-2.5 rounded-[6px] text-base font-semibold text-brandNavy hover:bg-slate-100 hover:text-brandRed">About</a>
+      <a href="#services" class="mobile-nav-link block px-4 py-2.5 rounded-[6px] text-base font-semibold text-brandNavy hover:bg-slate-100 hover:text-brandRed">Services</a>
+      <a href="#team" class="mobile-nav-link block px-4 py-2.5 rounded-[6px] text-base font-semibold text-brandNavy hover:bg-slate-100 hover:text-brandRed">Team</a>
+      <a href="#contact" class="mobile-nav-link block px-4 py-2.5 rounded-[6px] text-base font-semibold text-brandNavy hover:bg-slate-100 hover:text-brandRed">Contact</a>
       <div class="pt-3">
         <a href="#contact"
           class="mobile-nav-link w-full flex items-center justify-center gap-2 px-5 py-3.5 rounded-[5px] text-base font-bold text-white bg-brandRed hover:bg-brandRedHover shadow-red-cta">
           <span>Contact Us</span>
-          <span class="w-4 h-4 rounded-full bg-white text-brandRed flex items-center justify-center">
-            <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
-            </svg>
-          </span>
+          <i class="fa-solid fa-circle-arrow-right"></i>
         </a>
       </div>
     </div>
   </header>
 
-  <!-- ==================== 3. HERO BANNER SECTION ==================== -->
-  <section id="home" class="relative hero-banner-bg text-white pt-16 pb-36 sm:pt-24 sm:pb-44 lg:pt-28 lg:pb-48">
+  <!-- ==================== 3. HERO SECTION ==================== -->
+  <section id="home" class="relative hero-banner-bg text-white pt-20 pb-40 sm:pt-24 sm:pb-48 lg:pt-28 lg:pb-52">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-2xl text-center sm:text-left mx-auto sm:mx-0">
-        
-        <!-- Nationwide Eyebrow Badge -->
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[4px] bg-white/10 backdrop-blur-sm border border-white/20 text-white text-xs font-semibold uppercase tracking-wider mb-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[4px] bg-white/10 backdrop-blur-sm border border-white/25 text-white text-xs font-semibold uppercase tracking-wider mb-6">
           <span class="w-2 h-2 rounded-full bg-brandRed"></span>
           Nationwide Referral Network — All 50 States &amp; D.C.
         </div>
 
-        <!-- Bold White Hero Headline -->
-        <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[58px] text-white leading-[1.12] tracking-tight mb-5">
+        <h1 class="font-extrabold text-4xl sm:text-5xl lg:text-[56px] text-white leading-[1.12] tracking-tight mb-5">
           Connecting People With Real Solutions
         </h1>
 
-        <!-- Subheadline -->
-        <p class="text-base sm:text-xl text-slate-100/95 font-normal leading-relaxed mb-8 max-w-2xl mx-auto sm:mx-0">
+        <p class="text-base sm:text-xl text-slate-100/95 font-normal leading-relaxed mb-8 max-w-xl mx-auto sm:mx-0">
           Your Bridge To Reliable Services, Expert Guidance, And Immediate Answers
         </p>
 
-        <!-- Primary Crimson Red Rectangular CTA & Secondary Button -->
         <div class="flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-4">
           <a href="#services"
             class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-[5px] text-base font-bold text-white bg-brandRed hover:bg-brandRedHover shadow-red-cta transition-all">
             <span>Our Services</span>
-            <span class="w-5 h-5 rounded-full bg-white text-brandRed flex items-center justify-center">
-              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
-              </svg>
-            </span>
+            <i class="fa-solid fa-circle-arrow-right"></i>
           </a>
-
           <a href="#contact"
-            class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-4 rounded-[5px] text-base font-bold text-white bg-brandNavy/85 hover:bg-brandNavy border border-white/35 transition-colors">
-            Free Case Review
+            class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-4 rounded-[5px] text-base font-bold text-white bg-brandBlack/35 hover:bg-brandBlack/55 border border-white/40 transition-colors">
+            Request a Referral
           </a>
         </div>
-
       </div>
     </div>
   </section>
 
   <!-- ==================== 4. OVERLAPPING DARK-NAVY SERVICE CARDS ==================== -->
-  <section id="services" class="relative z-20 -mt-24 sm:-mt-28 pb-20 sm:pb-24">
+  <section id="services" class="relative z-10 -mt-24 sm:-mt-28 pb-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <!-- 6-Card Responsive Grid (3 Columns Desktop, 2 Tablet, 1 Mobile) -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
 
-        <!-- Service Card 1: Traffic Accidents -->
-        <div class="group bg-brandNavy text-white rounded-[6px] p-8 shadow-navy-card border border-brandNavyLight/50 hover:-translate-y-1 transition-all flex flex-col items-center text-center">
-          <div class="w-16 h-16 rounded-[5px] bg-brandRed text-white flex items-center justify-center mb-6 shadow-red-cta group-hover:scale-105 transition-transform">
-            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 17h14M5 17a2 2 0 01-2-2V9a2 2 0 012-2h1l2-3h8l2 3h1a2 2 0 012 2v6a2 2 0 01-2 2M5 17v2a1 1 0 001 1h1a1 1 0 001-1v-2m8 0v2a1 1 0 001 1h1a1 1 0 001-1v-2M7.5 13h.01M16.5 13h.01"/>
-            </svg>
+        <!-- Card 1: Traffic Accidents -->
+        <div class="bg-brandNavy text-white rounded-[8px] p-7 shadow-navy-card border border-white/10 text-center flex flex-col items-center hover:-translate-y-1 transition-transform">
+          <div class="w-14 h-14 rounded-[6px] bg-brandRed text-white flex items-center justify-center -mt-12 mb-5 shadow-red-cta">
+            <i class="fa-solid fa-car-burst text-2xl"></i>
           </div>
-          <h3 class="font-display font-bold text-xl text-white mb-3">
-            Traffic Accidents
-          </h3>
-          <p class="text-sm text-slate-300 leading-relaxed mb-6 flex-1">
-            Car collisions, highway crashes, rear-end impacts, rideshare (Uber/Lyft) incidents, and motorcycle accidents across all 50 states.
+          <h3 class="font-bold text-xl mb-2.5">Traffic Accidents</h3>
+          <p class="text-sm text-slate-200 leading-relaxed mb-5 flex-1">
+            Car crashes, rear-end collisions, rideshare (Uber/Lyft) incidents, and motorcycle accidents across all 50 states.
           </p>
-          <button type="button" data-service="Traffic Accident"
-            class="service-select-btn inline-flex items-center gap-1.5 text-sm font-bold text-white hover:text-brandRed transition-colors">
-            <span>Request Referral</span>
-            <span aria-hidden="true">&rarr;</span>
+          <button type="button" data-service="Traffic Accidents"
+            class="service-select-btn text-sm font-bold text-white hover:text-brandSky transition-colors inline-flex items-center gap-1.5">
+            <span>Request Referral</span> <i class="fa-solid fa-arrow-right text-xs"></i>
           </button>
         </div>
 
-        <!-- Service Card 2: Commercial Trucking -->
-        <div class="group bg-brandNavy text-white rounded-[6px] p-8 shadow-navy-card border border-brandNavyLight/50 hover:-translate-y-1 transition-all flex flex-col items-center text-center">
-          <div class="w-16 h-16 rounded-[5px] bg-brandRed text-white flex items-center justify-center mb-6 shadow-red-cta group-hover:scale-105 transition-transform">
-            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"/>
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/>
-            </svg>
+        <!-- Card 2: Commercial Trucking -->
+        <div class="bg-brandNavy text-white rounded-[8px] p-7 shadow-navy-card border border-white/10 text-center flex flex-col items-center hover:-translate-y-1 transition-transform">
+          <div class="w-14 h-14 rounded-[6px] bg-brandRed text-white flex items-center justify-center -mt-12 mb-5 shadow-red-cta">
+            <i class="fa-solid fa-truck-fast text-2xl"></i>
           </div>
-          <h3 class="font-display font-bold text-xl text-white mb-3">
-            Commercial Trucking
-          </h3>
-          <p class="text-sm text-slate-300 leading-relaxed mb-6 flex-1">
-            Interstate 18-wheeler crashes, semi-truck collisions, freight carrier negligence, and commercial fleet vehicle accidents nationwide.
+          <h3 class="font-bold text-xl mb-2.5">Commercial Trucking</h3>
+          <p class="text-sm text-slate-200 leading-relaxed mb-5 flex-1">
+            Interstate 18-wheeler crashes, semi-truck collisions, freight carrier negligence, and commercial fleet accidents.
           </p>
           <button type="button" data-service="Commercial Trucking"
-            class="service-select-btn inline-flex items-center gap-1.5 text-sm font-bold text-white hover:text-brandRed transition-colors">
-            <span>Request Referral</span>
-            <span aria-hidden="true">&rarr;</span>
+            class="service-select-btn text-sm font-bold text-white hover:text-brandSky transition-colors inline-flex items-center gap-1.5">
+            <span>Request Referral</span> <i class="fa-solid fa-arrow-right text-xs"></i>
           </button>
         </div>
 
-        <!-- Service Card 3: Slip & Fall / Premises -->
-        <div class="group bg-brandNavy text-white rounded-[6px] p-8 shadow-navy-card border border-brandNavyLight/50 hover:-translate-y-1 transition-all flex flex-col items-center text-center">
-          <div class="w-16 h-16 rounded-[5px] bg-brandRed text-white flex items-center justify-center mb-6 shadow-red-cta group-hover:scale-105 transition-transform">
-            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
-            </svg>
+        <!-- Card 3: Slip & Fall / Premises -->
+        <div class="bg-brandNavy text-white rounded-[8px] p-7 shadow-navy-card border border-white/10 text-center flex flex-col items-center hover:-translate-y-1 transition-transform">
+          <div class="w-14 h-14 rounded-[6px] bg-brandRed text-white flex items-center justify-center -mt-12 mb-5 shadow-red-cta">
+            <i class="fa-solid fa-person-falling-burst text-2xl"></i>
           </div>
-          <h3 class="font-display font-bold text-xl text-white mb-3">
-            Slip &amp; Fall / Premises
-          </h3>
-          <p class="text-sm text-slate-300 leading-relaxed mb-6 flex-1">
-            Unsafe retail floors, property owner negligence, broken walkways, inadequate security, and commercial building hazards.
+          <h3 class="font-bold text-xl mb-2.5">Slip &amp; Fall / Premises</h3>
+          <p class="text-sm text-slate-200 leading-relaxed mb-5 flex-1">
+            Unsafe retail floors, property owner negligence, broken walkways, inadequate security, and building hazards.
           </p>
           <button type="button" data-service="Slip & Fall / Premises"
-            class="service-select-btn inline-flex items-center gap-1.5 text-sm font-bold text-white hover:text-brandRed transition-colors">
-            <span>Request Referral</span>
-            <span aria-hidden="true">&rarr;</span>
+            class="service-select-btn text-sm font-bold text-white hover:text-brandSky transition-colors inline-flex items-center gap-1.5">
+            <span>Request Referral</span> <i class="fa-solid fa-arrow-right text-xs"></i>
           </button>
         </div>
 
-        <!-- Service Card 4: Workplace & Construction -->
-        <div class="group bg-brandNavy text-white rounded-[6px] p-8 shadow-navy-card border border-brandNavyLight/50 hover:-translate-y-1 transition-all flex flex-col items-center text-center">
-          <div class="w-16 h-16 rounded-[5px] bg-brandRed text-white flex items-center justify-center mb-6 shadow-red-cta group-hover:scale-105 transition-transform">
-            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 15h18M5 15v-2a7 7 0 0114 0v2M12 4v4M9 6l1 2M15 6l-1 2M4 18h16"/>
-            </svg>
+        <!-- Card 4: Workplace & Construction -->
+        <div class="bg-brandNavy text-white rounded-[8px] p-7 shadow-navy-card border border-white/10 text-center flex flex-col items-center hover:-translate-y-1 transition-transform lg:mt-6">
+          <div class="w-14 h-14 rounded-[6px] bg-brandRed text-white flex items-center justify-center -mt-12 mb-5 shadow-red-cta">
+            <i class="fa-solid fa-helmet-safety text-2xl"></i>
           </div>
-          <h3 class="font-display font-bold text-xl text-white mb-3">
-            Workplace &amp; Construction
-          </h3>
-          <p class="text-sm text-slate-300 leading-relaxed mb-6 flex-1">
-            Job-site accidents, scaffolding and equipment failures, third-party contractor liability, and serious workplace injuries.
+          <h3 class="font-bold text-xl mb-2.5">Workplace &amp; Construction</h3>
+          <p class="text-sm text-slate-200 leading-relaxed mb-5 flex-1">
+            Job-site accidents, scaffolding and equipment failures, contractor liability, and serious workplace injuries.
           </p>
           <button type="button" data-service="Workplace & Construction"
-            class="service-select-btn inline-flex items-center gap-1.5 text-sm font-bold text-white hover:text-brandRed transition-colors">
-            <span>Request Referral</span>
-            <span aria-hidden="true">&rarr;</span>
+            class="service-select-btn text-sm font-bold text-white hover:text-brandSky transition-colors inline-flex items-center gap-1.5">
+            <span>Request Referral</span> <i class="fa-solid fa-arrow-right text-xs"></i>
           </button>
         </div>
 
-        <!-- Service Card 5: Medical Needs & Care Referrals -->
-        <div class="group bg-brandNavy text-white rounded-[6px] p-8 shadow-navy-card border border-brandNavyLight/50 hover:-translate-y-1 transition-all flex flex-col items-center text-center">
-          <div class="w-16 h-16 rounded-[5px] bg-brandRed text-white flex items-center justify-center mb-6 shadow-red-cta group-hover:scale-105 transition-transform">
-            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
-            </svg>
+        <!-- Card 5: Medical Needs & Care Referrals -->
+        <div class="bg-brandNavy text-white rounded-[8px] p-7 shadow-navy-card border border-white/10 text-center flex flex-col items-center hover:-translate-y-1 transition-transform lg:mt-6">
+          <div class="w-14 h-14 rounded-[6px] bg-brandRed text-white flex items-center justify-center -mt-12 mb-5 shadow-red-cta">
+            <i class="fa-solid fa-notes-medical text-2xl"></i>
           </div>
-          <h3 class="font-display font-bold text-xl text-white mb-3">
-            Medical Needs &amp; Care Referrals
-          </h3>
-          <p class="text-sm text-slate-300 leading-relaxed mb-6 flex-1">
-            Connections to trusted medical specialists, post-accident rehabilitation providers, diagnostic clinics, and medical evaluation.
+          <h3 class="font-bold text-xl mb-2.5">Medical Needs &amp; Care Referrals</h3>
+          <p class="text-sm text-slate-200 leading-relaxed mb-5 flex-1">
+            Direct connections to trusted physicians, rehabilitation providers, diagnostic clinics, and injury specialists.
           </p>
-          <button type="button" data-service="Medical Need / Care Referral"
-            class="service-select-btn inline-flex items-center gap-1.5 text-sm font-bold text-white hover:text-brandRed transition-colors">
-            <span>Request Referral</span>
-            <span aria-hidden="true">&rarr;</span>
+          <button type="button" data-service="Medical Needs & Care Referrals"
+            class="service-select-btn text-sm font-bold text-white hover:text-brandSky transition-colors inline-flex items-center gap-1.5">
+            <span>Request Referral</span> <i class="fa-solid fa-arrow-right text-xs"></i>
           </button>
         </div>
 
-        <!-- Service Card 6: Legal & General Service Requests -->
-        <div class="group bg-brandNavy text-white rounded-[6px] p-8 shadow-navy-card border border-brandNavyLight/50 hover:-translate-y-1 transition-all flex flex-col items-center text-center">
-          <div class="w-16 h-16 rounded-[5px] bg-brandRed text-white flex items-center justify-center mb-6 shadow-red-cta group-hover:scale-105 transition-transform">
-            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/>
-            </svg>
+        <!-- Card 6: Legal & General Service Requests -->
+        <div class="bg-brandNavy text-white rounded-[8px] p-7 shadow-navy-card border border-white/10 text-center flex flex-col items-center hover:-translate-y-1 transition-transform lg:mt-6">
+          <div class="w-14 h-14 rounded-[6px] bg-brandRed text-white flex items-center justify-center -mt-12 mb-5 shadow-red-cta">
+            <i class="fa-solid fa-scale-balanced text-2xl"></i>
           </div>
-          <h3 class="font-display font-bold text-xl text-white mb-3">
-            Legal &amp; General Service Requests
-          </h3>
-          <p class="text-sm text-slate-300 leading-relaxed mb-6 flex-1">
-            Dedicated matching for urgent legal concerns, wrongful death claims, and vetted general service specialists across all 50 states.
+          <h3 class="font-bold text-xl mb-2.5">Legal &amp; General Service Requests</h3>
+          <p class="text-sm text-slate-200 leading-relaxed mb-5 flex-1">
+            Matching for urgent legal concerns, wrongful death claims, and vetted general service specialists nationwide.
           </p>
-          <button type="button" data-service="Legal Concern"
-            class="service-select-btn inline-flex items-center gap-1.5 text-sm font-bold text-white hover:text-brandRed transition-colors">
-            <span>Request Referral</span>
-            <span aria-hidden="true">&rarr;</span>
+          <button type="button" data-service="Legal & General Service Requests"
+            class="service-select-btn text-sm font-bold text-white hover:text-brandSky transition-colors inline-flex items-center gap-1.5">
+            <span>Request Referral</span> <i class="fa-solid fa-arrow-right text-xs"></i>
           </button>
         </div>
 
@@ -465,196 +362,133 @@
     </div>
   </section>
 
-  <!-- ==================== 5. "OUR COMMITMENT IS SIMPLE" SECTION (ORIGINAL LAYOUT + HIGH CONTRAST) ==================== -->
+  <!-- ==================== 5. 'OUR COMMITMENT IS SIMPLE' BANNER ==================== -->
   <section id="about" class="commitment-banner-bg text-white py-20 sm:py-24 border-y-4 border-brandRed">
     <div class="max-w-4xl mx-auto px-5 sm:px-8 text-center">
-      
-      <!-- Headline with High-Contrast Sky-Blue Highlight -->
-      <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[46px] text-white leading-[1.18] tracking-tight mb-7 drop-shadow-sm">
+      <h2 class="font-extrabold text-3xl sm:text-4xl lg:text-[46px] text-white leading-[1.18] tracking-tight mb-7">
         Our Commitment Is Simple:
-        <span class="block text-[#60A5FA] mt-1">
+        <span class="block text-brandSky mt-1">
           Fast Referrals. Trusted Professionals. Real Results.
         </span>
       </h2>
 
-      <!-- Bold Crimson Red Contact Us CTA -->
       <div class="mb-10">
         <a href="#contact"
           class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-[5px] text-base font-bold text-white bg-brandRed hover:bg-brandRedHover shadow-red-cta transition-all">
           <span>Contact Us</span>
-          <span class="w-5 h-5 rounded-full bg-white text-brandRed flex items-center justify-center">
-            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
-            </svg>
-          </span>
+          <i class="fa-solid fa-circle-arrow-right"></i>
         </a>
       </div>
 
-      <!-- Original Centered Narrative Paragraphs with Crisp White Text Contrast -->
-      <div class="space-y-6 text-lg sm:text-[20px] text-white font-medium leading-[1.75] max-w-3xl mx-auto drop-shadow-[0_1px_2px_rgba(0,0,0,0.65)]">
+      <div class="space-y-6 text-base sm:text-lg text-white font-normal leading-[1.8] max-w-3xl mx-auto">
         <p>
-          At <strong class="font-extrabold text-white">ReferItAll</strong>, we understand that every situation is different—and finding the right professional at the right moment can make all the difference.
+          At <strong class="font-bold text-white">ReferItAll</strong>, we understand that every situation is different—and finding the right professional at the right moment can make all the difference.
         </p>
         <p>
-          Whether you’re dealing with an accident, a legal concern, a medical need, or a general service request, our mission is to connect you with <strong class="font-extrabold text-[#93C5FD]">trusted specialists</strong> who provide real solutions.
+          Whether you’re dealing with an accident, a legal concern, a medical need, or a general service request, our mission is to connect you with <strong class="font-bold text-brandSky">trusted specialists</strong> who provide real solutions.
         </p>
         <p>
           We guide you from the first call to the final resolution, ensuring you receive the support, clarity, and confidence you deserve.
         </p>
       </div>
-
     </div>
   </section>
 
-  <!-- ==================== 6. "KNOW OUR EXPERTS!" LEADERSHIP & TEAM SECTION ==================== -->
+  <!-- ==================== 6. 'KNOW OUR EXPERTS!' LEADERSHIP TEAM ==================== -->
   <section id="team" class="py-20 sm:py-24 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <!-- Section Heading -->
       <div class="text-center max-w-3xl mx-auto mb-14">
         <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-brandRed mb-2">
           Leadership &amp; Network Operations
         </span>
-        <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[42px] text-brandNavy">
+        <h2 class="font-extrabold text-3xl sm:text-4xl lg:text-[42px] text-brandNavy">
           Know Our Experts!
         </h2>
       </div>
 
-      <!-- 3-Column Leadership Grid (Sameer, Jewel, Sofia) -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
 
-        <!-- Expert 1: Sameer -->
+        <!-- Sameer -->
         <article class="group bg-white rounded-[8px] border border-slate-200 shadow-card-elevated overflow-hidden flex flex-col">
-          <div class="relative w-full aspect-[4/5] bg-surfaceGray overflow-hidden border-b border-slate-200">
+          <div class="relative w-full aspect-[4/5] bg-slate-100 overflow-hidden border-b border-slate-200">
             <img
               src="sameer.jpg"
-              alt="Sameer — Co-Founder & Partner at Refer It All"
+              alt="Sameer — Co-Founder & Network Director"
               class="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
               onerror="if(!this.dataset.triedFallback){this.dataset.triedFallback='1';this.src='sameer.jpg.jpeg';}else{this.style.display='none';this.nextElementSibling.classList.remove('hidden');}"
             />
-            <!-- Clean SVG Monogram Avatar Fallback -->
             <div class="hidden w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-brandNavy to-brandNavyDark text-white p-6 text-center">
-              <div class="w-24 h-24 rounded-full bg-white/10 border-2 border-brandRed flex items-center justify-center mb-3 font-display font-extrabold text-3xl tracking-wider">
+              <div class="w-24 h-24 rounded-full bg-white/10 border-2 border-brandRed flex items-center justify-center mb-3 font-extrabold text-3xl">
                 SA
               </div>
-              <span class="font-display font-bold text-xl">Sameer</span>
-              <span class="text-xs text-slate-300 mt-1">Co-Founder &amp; Partner</span>
+              <span class="font-bold text-xl">Sameer</span>
+              <span class="text-xs text-slate-300 mt-1">Co-Founder &amp; Network Director</span>
             </div>
           </div>
-
-          <div class="p-7 sm:p-8 flex-1 flex flex-col">
-            <div class="mb-4">
-              <span class="inline-block px-3 py-1 rounded-[4px] bg-brandRed/10 text-brandRed text-xs font-bold uppercase tracking-wider mb-2">
-                Co-Founder &amp; Partner
-              </span>
-              <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-brandNavy">
-                Sameer
-              </h3>
-            </div>
-
-            <div class="space-y-3.5 text-sm text-bodySlate leading-relaxed flex-1">
-              <p>
-                I’m the co-founder and partner of Refer It All. At the end of the day, this business is about trust, execution, and opportunity. We’ve built a system designed to help people move forward while creating value for everyone involved in the process.
-              </p>
-              <p>
-                Which is why I focus on building a strong referral network, creating real business relationships, and making sure the right people are connected at the right time. No wasted time, no empty promises — just solid connections that lead to real results.
-              </p>
-              <p class="font-semibold text-brandNavy">
-                If you’re here through a referral, you already know the value of strong connections. Welcome to Refer It All.
-              </p>
-            </div>
+          <div class="p-7 flex-1 flex flex-col">
+            <span class="inline-block self-start px-3 py-1 rounded-[4px] bg-brandRed/10 text-brandRed text-xs font-bold uppercase tracking-wider mb-2">
+              Co-Founder &amp; Network Director
+            </span>
+            <h3 class="font-extrabold text-2xl text-brandNavy mb-3">Sameer</h3>
+            <p class="text-sm text-slate-600 leading-relaxed flex-1">
+              Focused on building a nationwide referral network rooted in trust, execution, and opportunity—connecting individuals and partners at the right time so every referral delivers real results.
+            </p>
           </div>
         </article>
 
-        <!-- Expert 2: Jewel -->
+        <!-- Jewel -->
         <article class="group bg-white rounded-[8px] border border-slate-200 shadow-card-elevated overflow-hidden flex flex-col">
-          <div class="relative w-full aspect-[4/5] bg-surfaceGray overflow-hidden border-b border-slate-200">
+          <div class="relative w-full aspect-[4/5] bg-slate-100 overflow-hidden border-b border-slate-200">
             <img
               src="jewel.jpg"
-              alt="Jewel — Co-Founder & Partner at Refer It All"
+              alt="Jewel — Co-Founder & Referral Specialist"
               class="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
               onerror="if(!this.dataset.triedFallback){this.dataset.triedFallback='1';this.src='jewel.jpg.jpeg';}else{this.style.display='none';this.nextElementSibling.classList.remove('hidden');}"
             />
-            <!-- Clean SVG Monogram Avatar Fallback -->
             <div class="hidden w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-brandNavy to-brandNavyDark text-white p-6 text-center">
-              <div class="w-24 h-24 rounded-full bg-white/10 border-2 border-brandRed flex items-center justify-center mb-3 font-display font-extrabold text-3xl tracking-wider">
+              <div class="w-24 h-24 rounded-full bg-white/10 border-2 border-brandRed flex items-center justify-center mb-3 font-extrabold text-3xl">
                 JE
               </div>
-              <span class="font-display font-bold text-xl">Jewel</span>
-              <span class="text-xs text-slate-300 mt-1">Co-Founder &amp; Partner</span>
+              <span class="font-bold text-xl">Jewel</span>
+              <span class="text-xs text-slate-300 mt-1">Co-Founder &amp; Referral Specialist</span>
             </div>
           </div>
-
-          <div class="p-7 sm:p-8 flex-1 flex flex-col">
-            <div class="mb-4">
-              <span class="inline-block px-3 py-1 rounded-[4px] bg-brandRed/10 text-brandRed text-xs font-bold uppercase tracking-wider mb-2">
-                Co-Founder &amp; Partner
-              </span>
-              <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-brandNavy">
-                Jewel
-              </h3>
-            </div>
-
-            <div class="space-y-3.5 text-sm text-bodySlate leading-relaxed flex-1">
-              <p>
-                I’m the co-founder and partner of Refer It All, a referral-based platform focused on connecting individuals involved in accidents and personal injuries with the right professionals who can help them take the next step.
-              </p>
-              <p>
-                My goal is simple: make it easier for people to be pointed in the right direction when they’re dealing with unexpected situations, while building a strong network of trusted referrals behind the scenes.
-              </p>
-              <p>
-                I believe in the power of connection and information — and turning those connections into meaningful opportunities for everyone involved.
-              </p>
-              <p class="font-semibold text-brandNavy">
-                If you’re here through a referral or looking to learn more, welcome — you’re in the right place.
-              </p>
-            </div>
+          <div class="p-7 flex-1 flex flex-col">
+            <span class="inline-block self-start px-3 py-1 rounded-[4px] bg-brandRed/10 text-brandRed text-xs font-bold uppercase tracking-wider mb-2">
+              Co-Founder &amp; Referral Specialist
+            </span>
+            <h3 class="font-extrabold text-2xl text-brandNavy mb-3">Jewel</h3>
+            <p class="text-sm text-slate-600 leading-relaxed flex-1">
+              Dedicated to guiding people dealing with unexpected accidents, injuries, or service needs toward trusted, qualified professionals who can help them take the right next step.
+            </p>
           </div>
         </article>
 
-        <!-- Expert 3: Sofia -->
+        <!-- Sofia -->
         <article class="group bg-white rounded-[8px] border border-slate-200 shadow-card-elevated overflow-hidden flex flex-col">
-          <div class="relative w-full aspect-[4/5] bg-surfaceGray overflow-hidden border-b border-slate-200">
+          <div class="relative w-full aspect-[4/5] bg-slate-100 overflow-hidden border-b border-slate-200">
             <img
               src="sofia.jpg"
-              alt="Sofia — Manager at Refer It All"
+              alt="Sofia — Operations Manager"
               class="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
               onerror="if(!this.dataset.triedFallback){this.dataset.triedFallback='1';this.src='sofia.jpg.jpeg';}else{this.style.display='none';this.nextElementSibling.classList.remove('hidden');}"
             />
-            <!-- Clean SVG Monogram Avatar Fallback -->
             <div class="hidden w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-brandNavy to-brandNavyDark text-white p-6 text-center">
-              <div class="w-24 h-24 rounded-full bg-white/10 border-2 border-brandRed flex items-center justify-center mb-3 font-display font-extrabold text-3xl tracking-wider">
+              <div class="w-24 h-24 rounded-full bg-white/10 border-2 border-brandRed flex items-center justify-center mb-3 font-extrabold text-3xl">
                 SO
               </div>
-              <span class="font-display font-bold text-xl">Sofia</span>
-              <span class="text-xs text-slate-300 mt-1">Manager</span>
+              <span class="font-bold text-xl">Sofia</span>
+              <span class="text-xs text-slate-300 mt-1">Operations Manager</span>
             </div>
           </div>
-
-          <div class="p-7 sm:p-8 flex-1 flex flex-col">
-            <div class="mb-4">
-              <span class="inline-block px-3 py-1 rounded-[4px] bg-brandRed/10 text-brandRed text-xs font-bold uppercase tracking-wider mb-2">
-                Manager
-              </span>
-              <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-brandNavy">
-                Sofia
-              </h3>
-            </div>
-
-            <div class="space-y-3.5 text-sm text-bodySlate leading-relaxed flex-1">
-              <p>
-                I’m the manager at Refer It All, where I help oversee operations, strengthen relationships within our referral network, and ensure that every interaction through our platform is handled with care, efficiency, and professionalism.
-              </p>
-              <p>
-                My role is centered around organization, communication, and creating a seamless experience for both our partners and the individuals seeking guidance after accidents or personal injury situations.
-              </p>
-              <p>
-                I believe that behind every successful referral is a strong system built on trust, connection, and people who genuinely care about helping others move forward.
-              </p>
-              <p class="font-semibold text-brandNavy">
-                If you’re here to connect, collaborate, or learn more about what we do, welcome!
-              </p>
-            </div>
+          <div class="p-7 flex-1 flex flex-col">
+            <span class="inline-block self-start px-3 py-1 rounded-[4px] bg-brandRed/10 text-brandRed text-xs font-bold uppercase tracking-wider mb-2">
+              Operations Manager
+            </span>
+            <h3 class="font-extrabold text-2xl text-brandNavy mb-3">Sofia</h3>
+            <p class="text-sm text-slate-600 leading-relaxed flex-1">
+              Oversees daily operations, partner coordination, and client intake—ensuring every interaction through Refer It All is handled with care, speed, and professionalism.
+            </p>
           </div>
         </article>
 
@@ -662,191 +496,101 @@
     </div>
   </section>
 
-  <!-- ==================== 7. NATIONWIDE 50-STATE + D.C. JURISDICTION DIRECTORY ==================== -->
-  <section id="areas" class="py-20 sm:py-24 bg-surfaceGray border-y border-slate-200/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-        <div class="max-w-2xl">
-          <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-brandRed mb-2">
-            Nationwide Service Areas
-          </span>
-          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brandNavy mb-3">
-            Serving All 50 U.S. States &amp; Washington, D.C.
-          </h2>
-          <p class="text-bodySlate text-base">
-            Click any state below to automatically pre-select your jurisdiction in our referral intake form and get matched with trusted local specialists.
-          </p>
-        </div>
-
-        <!-- Instant State Search Input -->
-        <div class="w-full lg:w-80 relative">
-          <input type="text" id="state-search-input" placeholder="Search state (e.g. Florida, NY, TX)..."
-            class="w-full pl-10 pr-4 py-3 rounded-[6px] bg-white border border-slate-300 text-sm text-brandNavy placeholder-slate-400 focus:outline-none focus:border-brandNavy focus:ring-1 focus:ring-brandNavy" />
-          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-          </svg>
-        </div>
-      </div>
-
-      <!-- Region Filter Tabs -->
-      <div class="flex flex-wrap items-center gap-2 mb-6" id="region-tabs">
-        <button type="button" data-region="ALL"
-          class="region-tab-btn px-4 py-2 rounded-[5px] text-xs sm:text-sm font-bold bg-brandNavy text-white transition-colors">
-          All States (50 + D.C.)
-        </button>
-        <button type="button" data-region="Northeast"
-          class="region-tab-btn px-4 py-2 rounded-[5px] text-xs sm:text-sm font-bold bg-white text-brandNavy border border-slate-300 hover:border-brandNavy transition-colors">
-          Northeast
-        </button>
-        <button type="button" data-region="South"
-          class="region-tab-btn px-4 py-2 rounded-[5px] text-xs sm:text-sm font-bold bg-white text-brandNavy border border-slate-300 hover:border-brandNavy transition-colors">
-          South &amp; D.C.
-        </button>
-        <button type="button" data-region="Midwest"
-          class="region-tab-btn px-4 py-2 rounded-[5px] text-xs sm:text-sm font-bold bg-white text-brandNavy border border-slate-300 hover:border-brandNavy transition-colors">
-          Midwest
-        </button>
-        <button type="button" data-region="West"
-          class="region-tab-btn px-4 py-2 rounded-[5px] text-xs sm:text-sm font-bold bg-white text-brandNavy border border-slate-300 hover:border-brandNavy transition-colors">
-          West
-        </button>
-      </div>
-
-      <!-- Clickable State Pills Container -->
-      <div class="bg-white rounded-[8px] p-5 sm:p-7 border border-slate-200 shadow-sm">
-        <div id="state-directory-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5 max-h-[340px] overflow-y-auto pr-1">
-          <!-- Populated dynamically via JS for all 50 states + Washington, D.C. -->
-        </div>
-        <div id="state-no-results" class="hidden py-8 text-center text-sm text-slate-500">
-          No matching state found. Try clearing your search filter.
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ==================== 7B. HOW IT WORKS (3-STEP PROCESS) ==================== -->
-  <section id="how-it-works" class="py-16 sm:py-20 bg-white border-b border-slate-200/80">
+  <!-- ==================== 7. HOW IT WORKS (3-STEP SECTION) ==================== -->
+  <section id="how-it-works" class="py-16 sm:py-20 bg-slate-50 border-y border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-12">
         <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-brandRed mb-2">
           Simple &amp; Confidential Process
         </span>
-        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brandNavy mb-3">
-          How Refer It All Works
+        <h2 class="font-extrabold text-3xl sm:text-4xl text-brandNavy">
+          How It Works
         </h2>
-        <p class="text-bodySlate text-base">
-          Three straightforward steps to connect with vetted legal, medical, and specialty professionals in your state.
-        </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
         <!-- Step 1 -->
-        <div class="bg-surfaceGray rounded-[8px] p-7 border border-slate-200 shadow-sm relative">
-          <div class="w-11 h-11 rounded-[5px] bg-brandRed text-white font-display font-extrabold text-lg flex items-center justify-center mb-5 shadow-red-cta">
+        <div class="bg-white rounded-[8px] p-8 border border-slate-200 shadow-sm">
+          <div class="w-12 h-12 rounded-[6px] bg-brandRed text-white font-extrabold text-lg flex items-center justify-center mb-5 shadow-red-cta">
             01
           </div>
-          <h3 class="font-display font-bold text-xl text-brandNavy mb-2.5">
-            Share Your Request
-          </h3>
-          <p class="text-sm text-bodySlate leading-relaxed">
-            Complete our quick, confidential online intake form or call us directly at +1 239 989 7094 with your state and a brief overview of what happened.
+          <h3 class="font-bold text-xl text-brandNavy mb-2.5">Share Your Need</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Submit our quick online intake form or call us at +1 239 989 7094 with your state and a brief overview of your accident, legal, medical, or service request.
           </p>
         </div>
 
         <!-- Step 2 -->
-        <div class="bg-surfaceGray rounded-[8px] p-7 border border-slate-200 shadow-sm relative">
-          <div class="w-11 h-11 rounded-[5px] bg-brandNavy text-white font-display font-extrabold text-lg flex items-center justify-center mb-5">
+        <div class="bg-white rounded-[8px] p-8 border border-slate-200 shadow-sm">
+          <div class="w-12 h-12 rounded-[6px] bg-brandNavy text-white font-extrabold text-lg flex items-center justify-center mb-5">
             02
           </div>
-          <h3 class="font-display font-bold text-xl text-brandNavy mb-2.5">
-            Jurisdiction &amp; Specialist Matching
-          </h3>
-          <p class="text-sm text-bodySlate leading-relaxed">
-            Our operations team reviews your details and matches you with trusted, independent attorneys, medical providers, or specialists active in your state.
+          <h3 class="font-bold text-xl text-brandNavy mb-2.5">Get Matched Fast</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Our team reviews your details and matches you quickly with vetted, independent specialists active in your state jurisdiction.
           </p>
         </div>
 
         <!-- Step 3 -->
-        <div class="bg-surfaceGray rounded-[8px] p-7 border border-slate-200 shadow-sm relative">
-          <div class="w-11 h-11 rounded-[5px] bg-brandRed text-white font-display font-extrabold text-lg flex items-center justify-center mb-5 shadow-red-cta">
+        <div class="bg-white rounded-[8px] p-8 border border-slate-200 shadow-sm">
+          <div class="w-12 h-12 rounded-[6px] bg-brandRed text-white font-extrabold text-lg flex items-center justify-center mb-5 shadow-red-cta">
             03
           </div>
-          <h3 class="font-display font-bold text-xl text-brandNavy mb-2.5">
-            Direct Consultation &amp; Guidance
-          </h3>
-          <p class="text-sm text-bodySlate leading-relaxed">
-            Speak directly with the matched professional to discuss your options, get clear answers, and take your next steps forward with confidence.
+          <h3 class="font-bold text-xl text-brandNavy mb-2.5">Move Forward With Confidence</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Connect directly with your matched professional to get clear answers, understand your options, and move forward with peace of mind.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== 8. NATIONWIDE INTAKE / REFERRAL FORM SECTION ==================== -->
+  <!-- ==================== 8. REFERRAL INTAKE / CONTACT FORM ==================== -->
   <section id="contact" class="py-20 sm:py-24 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-        
+
         <!-- Left Info Column -->
         <div class="lg:col-span-5 space-y-6">
           <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-brandRed">
             Free Nationwide Referral Intake
           </span>
-          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brandNavy leading-tight">
+          <h2 class="font-extrabold text-3xl sm:text-4xl text-brandNavy leading-tight">
             Get Connected With a Trusted Specialist Today
           </h2>
-          <p class="text-bodySlate text-base leading-relaxed">
-            Fill out the short referral intake form to receive a priority response from our team. We match you with independent professionals licensed or vetted in your state.
+          <p class="text-slate-600 text-base leading-relaxed">
+            Complete the form to submit your request across any of the 50 U.S. states or Washington, D.C. Our team will respond promptly to connect you with the right professional.
           </p>
 
-          <!-- Direct Contact Card in Deep Navy -->
           <div class="bg-brandNavy text-white rounded-[8px] p-7 space-y-5 shadow-card-elevated">
-            <h3 class="font-display font-bold text-lg text-white border-b border-white/15 pb-3">
-              Direct Intake Contact Information
-            </h3>
-
+            <h3 class="font-bold text-lg border-b border-white/15 pb-3">Direct Contact Information</h3>
             <div class="space-y-4 text-sm">
               <div class="flex items-start gap-3.5">
                 <div class="w-9 h-9 rounded-[5px] bg-brandRed text-white flex items-center justify-center shrink-0">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
-                  </svg>
+                  <i class="fa-solid fa-phone"></i>
                 </div>
                 <div>
-                  <div class="text-xs text-slate-300 uppercase tracking-wider">Call Direct</div>
-                  <a href="tel:+12399897094" class="font-bold text-base text-white hover:text-brandRed transition-colors">
-                    +1 239 989 7094
-                  </a>
+                  <div class="text-xs text-slate-300 uppercase tracking-wider">Phone</div>
+                  <a href="tel:+12399897094" class="font-bold text-base hover:text-brandSky transition-colors">+1 239 989 7094</a>
                 </div>
               </div>
-
               <div class="flex items-start gap-3.5">
                 <div class="w-9 h-9 rounded-[5px] bg-brandRed text-white flex items-center justify-center shrink-0">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                  </svg>
+                  <i class="fa-solid fa-envelope"></i>
                 </div>
                 <div>
-                  <div class="text-xs text-slate-300 uppercase tracking-wider">Email Intake Desk</div>
-                  <a href="mailto:referitall247@gmail.com" class="font-bold text-base text-white hover:text-brandRed transition-colors break-all">
-                    referitall247@gmail.com
-                  </a>
+                  <div class="text-xs text-slate-300 uppercase tracking-wider">Email</div>
+                  <a href="mailto:referitall247@gmail.com" class="font-bold text-base hover:text-brandSky transition-colors break-all">referitall247@gmail.com</a>
                 </div>
               </div>
-
               <div class="flex items-start gap-3.5">
                 <div class="w-9 h-9 rounded-[5px] bg-brandRed text-white flex items-center justify-center shrink-0">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                  </svg>
+                  <i class="fa-regular fa-clock"></i>
                 </div>
                 <div>
-                  <div class="text-xs text-slate-300 uppercase tracking-wider">Office Hours &amp; Online Intake</div>
-                  <div class="font-bold text-white">Mon - Fri : 8am - 6pm</div>
-                  <div class="text-xs text-slate-300 mt-0.5">24/7 Online Referral Submissions Across All 50 States</div>
+                  <div class="text-xs text-slate-300 uppercase tracking-wider">Hours</div>
+                  <div class="font-bold">Mon - Fri : 8am - 6pm</div>
+                  <div class="text-xs text-slate-300 mt-0.5">24/7 Online Submissions Nationwide</div>
                 </div>
               </div>
             </div>
@@ -855,20 +599,15 @@
 
         <!-- Right Intake Form Card -->
         <div class="lg:col-span-7">
-          <div class="bg-surfaceGray rounded-[8px] p-6 sm:p-9 border border-slate-200 shadow-card-elevated">
-            
-            <!-- Validation Alert Banner -->
+          <div class="bg-slate-50 rounded-[8px] p-6 sm:p-9 border border-slate-200 shadow-card-elevated">
+
+            <!-- Error Banner -->
             <div id="form-error-box" class="hidden mb-6 p-4 rounded-[6px] bg-red-50 border border-brandRed text-red-800 text-sm flex items-start gap-3">
-              <svg class="w-5 h-5 text-brandRed shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-              </svg>
-              <div id="form-error-text">Please complete all required fields highlighted below.</div>
+              <i class="fa-solid fa-circle-exclamation text-brandRed mt-0.5"></i>
+              <div id="form-error-text">Please complete all required fields.</div>
             </div>
 
-            <!-- INTAKE FORM -->
             <form id="referral-intake-form" novalidate class="space-y-5">
-              
-              <!-- Full Name & Phone -->
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
                   <label for="fullName" class="block text-sm font-bold text-brandNavy mb-1.5">
@@ -887,7 +626,6 @@
                 </div>
               </div>
 
-              <!-- Email & Incident State -->
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
                   <label for="email" class="block text-sm font-bold text-brandNavy mb-1.5">
@@ -897,9 +635,10 @@
                     class="w-full px-4 py-3 rounded-[5px] bg-white border border-slate-300 text-brandNavy placeholder-slate-400 focus:outline-none focus:border-brandNavy focus:ring-1 focus:ring-brandNavy" />
                 </div>
 
+                <!-- State / Jurisdiction Dropdown (All 50 U.S. States + Washington, D.C.) -->
                 <div>
                   <label for="incidentState" class="block text-sm font-bold text-brandNavy mb-1.5">
-                    State (All 50 States &amp; D.C.) <span class="text-brandRed">*</span>
+                    State / Jurisdiction <span class="text-brandRed">*</span>
                   </label>
                   <select id="incidentState" name="incidentState" required
                     class="w-full px-4 py-3 rounded-[5px] bg-white border border-slate-300 text-brandNavy focus:outline-none focus:border-brandNavy focus:ring-1 focus:ring-brandNavy">
@@ -959,131 +698,80 @@
                 </div>
               </div>
 
-              <!-- Service / Case Type & Approximate Date -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div>
-                  <label for="caseCategory" class="block text-sm font-bold text-brandNavy mb-1.5">
-                    Service / Case Type <span class="text-brandRed">*</span>
-                  </label>
-                  <select id="caseCategory" name="caseCategory" required
-                    class="w-full px-4 py-3 rounded-[5px] bg-white border border-slate-300 text-brandNavy focus:outline-none focus:border-brandNavy focus:ring-1 focus:ring-brandNavy">
-                    <option value="">Select Service / Case Type...</option>
-                    <option value="Traffic Accident">Traffic Accident</option>
-                    <option value="Commercial Trucking">Commercial Trucking</option>
-                    <option value="Slip & Fall / Premises">Slip &amp; Fall / Premises</option>
-                    <option value="Workplace & Construction">Workplace &amp; Construction</option>
-                    <option value="Medical Need / Care Referral">Medical Need / Care Referral</option>
-                    <option value="Legal Concern">Legal Concern</option>
-                    <option value="Wrongful Death / Catastrophic Injury">Wrongful Death / Catastrophic Injury</option>
-                    <option value="General Service Request">General Service Request</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label for="incidentDate" class="block text-sm font-bold text-brandNavy mb-1.5">
-                    Incident / Request Date <span class="text-brandRed">*</span>
-                  </label>
-                  <input type="date" id="incidentDate" name="incidentDate" required
-                    class="w-full px-4 py-3 rounded-[5px] bg-white border border-slate-300 text-brandNavy focus:outline-none focus:border-brandNavy focus:ring-1 focus:ring-brandNavy" />
-                </div>
+              <div>
+                <label for="caseCategory" class="block text-sm font-bold text-brandNavy mb-1.5">
+                  Service / Case Type <span class="text-brandRed">*</span>
+                </label>
+                <select id="caseCategory" name="caseCategory" required
+                  class="w-full px-4 py-3 rounded-[5px] bg-white border border-slate-300 text-brandNavy focus:outline-none focus:border-brandNavy focus:ring-1 focus:ring-brandNavy">
+                  <option value="">Select Service / Case Type...</option>
+                  <option value="Traffic Accidents">Traffic Accidents</option>
+                  <option value="Commercial Trucking">Commercial Trucking</option>
+                  <option value="Slip & Fall / Premises">Slip &amp; Fall / Premises</option>
+                  <option value="Workplace & Construction">Workplace &amp; Construction</option>
+                  <option value="Medical Needs & Care Referrals">Medical Needs &amp; Care Referrals</option>
+                  <option value="Legal & General Service Requests">Legal &amp; General Service Requests</option>
+                  <option value="Wrongful Death & Catastrophic Claims">Wrongful Death &amp; Catastrophic Claims</option>
+                  <option value="General Service Request">General Service Request</option>
+                </select>
               </div>
 
-              <!-- Brief Description -->
               <div>
                 <label for="description" class="block text-sm font-bold text-brandNavy mb-1.5">
                   Brief Description <span class="text-brandRed">*</span>
                 </label>
                 <textarea id="description" name="description" rows="4" required
-                  placeholder="Share a brief overview of your accident, legal concern, medical need, or general service request so we can connect you with the right specialist..."
+                  placeholder="Share a brief overview of your accident, legal concern, medical need, or general service request..."
                   class="w-full px-4 py-3 rounded-[5px] bg-white border border-slate-300 text-brandNavy placeholder-slate-400 focus:outline-none focus:border-brandNavy focus:ring-1 focus:ring-brandNavy"></textarea>
               </div>
 
-              <!-- Consent Checkbox -->
-              <div>
-                <label class="flex items-start gap-3 cursor-pointer">
-                  <input type="checkbox" id="consent" name="consent" required
-                    class="mt-1 w-4 h-4 rounded border-slate-300 text-brandRed focus:ring-brandRed" />
-                  <span class="text-xs text-slate-600 leading-relaxed">
-                    I agree to be contacted by <strong class="text-brandNavy">Refer It All</strong> and independent legal, medical, or service specialists in the relevant state via phone, text, or email regarding my referral request. I understand Refer It All is a referral platform, not a law firm or medical provider, and submitting this form does not create an attorney-client relationship. <span class="text-brandRed">*</span>
-                  </span>
-                </label>
-              </div>
-
-              <!-- Solid Crimson Red Submit Button -->
-              <button type="submit" id="submit-btn"
+              <button type="submit"
                 class="w-full py-4 px-6 rounded-[5px] text-base sm:text-lg font-bold text-white bg-brandRed hover:bg-brandRedHover shadow-red-cta transition-all flex items-center justify-center gap-2.5">
                 <span>Submit Free Referral Request</span>
-                <span class="w-5 h-5 rounded-full bg-white text-brandRed flex items-center justify-center">
-                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
-                  </svg>
-                </span>
+                <i class="fa-solid fa-circle-arrow-right"></i>
               </button>
             </form>
 
-            <!-- ==================== INSTANT REFERENCE ID CONFIRMATION RECEIPT ==================== -->
+            <!-- Confirmation Receipt -->
             <div id="confirmation-receipt" class="hidden space-y-6">
               <div class="p-6 rounded-[6px] bg-white border-2 border-brandNavy text-center">
                 <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-3">
-                  <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
-                  </svg>
+                  <i class="fa-solid fa-check text-xl"></i>
                 </div>
                 <span class="inline-block px-3 py-1 rounded-[4px] bg-brandNavy text-white font-mono text-xs font-bold tracking-wider mb-2">
                   REFERENCE ID: <span id="receipt-ref-id">RIA-000000</span>
                 </span>
-                <h3 class="font-display font-extrabold text-2xl text-brandNavy">
-                  Referral Request Logged
-                </h3>
-                <p id="receipt-status-msg" class="text-sm text-bodySlate mt-2 max-w-md mx-auto">
-                  Thank you, <strong id="receipt-name" class="text-brandNavy"></strong>. Your nationwide referral summary is ready below.
+                <h3 class="font-extrabold text-2xl text-brandNavy">Referral Request Ready</h3>
+                <p class="text-sm text-slate-600 mt-2">
+                  Thank you, <strong id="receipt-name" class="text-brandNavy"></strong>. Click below to send your summary directly to <strong>referitall247@gmail.com</strong>.
                 </p>
               </div>
 
-              <!-- Summary Box -->
               <div class="p-5 rounded-[6px] bg-white border border-slate-200 space-y-2.5 text-sm">
                 <div class="flex justify-between border-b border-slate-100 pb-2">
                   <span class="text-slate-500">Reference ID:</span>
                   <span id="summary-ref" class="font-mono font-bold text-brandRed"></span>
                 </div>
                 <div class="flex justify-between border-b border-slate-100 pb-2">
-                  <span class="text-slate-500">State:</span>
+                  <span class="text-slate-500">State / Jurisdiction:</span>
                   <span id="summary-state" class="font-bold text-brandNavy"></span>
                 </div>
-                <div class="flex justify-between border-b border-slate-100 pb-2">
+                <div class="flex justify-between">
                   <span class="text-slate-500">Service / Case Type:</span>
                   <span id="summary-category" class="font-bold text-brandNavy"></span>
                 </div>
-                <div class="flex justify-between">
-                  <span class="text-slate-500">Incident / Request Date:</span>
-                  <span id="summary-date" class="font-bold text-brandNavy"></span>
-                </div>
               </div>
 
-              <!-- 1-Click Send via Email & Copy Summary Actions -->
               <div class="space-y-3">
                 <a id="mailto-dispatch-btn" href="mailto:referitall247@gmail.com"
                   class="w-full py-4 px-6 rounded-[5px] text-base font-bold text-white bg-brandRed hover:bg-brandRedHover shadow-red-cta flex items-center justify-center gap-2 transition-colors">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                  </svg>
-                  <span>1-Click Send via Email (referitall247@gmail.com)</span>
+                  <i class="fa-solid fa-envelope"></i>
+                  <span>Send via Email (referitall247@gmail.com)</span>
                 </a>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <button type="button" id="copy-receipt-btn"
-                    class="py-3 px-4 rounded-[5px] bg-white hover:bg-slate-100 border border-slate-300 text-brandNavy text-sm font-bold flex items-center justify-center gap-2 transition-colors">
-                    <svg class="w-4 h-4 text-brandRed" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
-                    </svg>
-                    <span id="copy-receipt-label">Copy Case Summary</span>
-                  </button>
-
-                  <button type="button" id="reset-form-btn"
-                    class="py-3 px-4 rounded-[5px] bg-white hover:bg-slate-100 border border-slate-300 text-slate-600 hover:text-brandNavy text-sm font-bold transition-colors">
-                    Submit Another Request
-                  </button>
-                </div>
+                <button type="button" id="reset-form-btn"
+                  class="w-full py-3 px-4 rounded-[5px] bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold text-sm transition-colors">
+                  Submit Another Request
+                </button>
               </div>
             </div>
 
@@ -1094,73 +782,67 @@
     </div>
   </section>
 
-  <!-- ==================== 8B. FREQUENTLY ASKED QUESTIONS (ACCORDION) ==================== -->
-  <section id="faq" class="py-16 sm:py-20 bg-surfaceGray border-t border-slate-200/80">
+  <!-- ==================== 9. INTERACTIVE FAQ ACCORDION ==================== -->
+  <section id="faq" class="py-16 sm:py-20 bg-slate-50 border-t border-slate-200">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-12">
         <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-brandRed mb-2">
           Common Questions
         </span>
-        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brandNavy">
+        <h2 class="font-extrabold text-3xl sm:text-4xl text-brandNavy">
           Frequently Asked Questions
         </h2>
       </div>
 
-      <div class="space-y-3.5" id="faq-accordion">
-        <!-- FAQ 1 -->
+      <div class="space-y-3.5">
         <div class="bg-white rounded-[6px] border border-slate-200 overflow-hidden shadow-sm">
-          <button type="button" class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg text-brandNavy hover:text-brandRed transition-colors">
-            <span>Does it cost anything to submit a referral request through Refer It All?</span>
+          <button type="button" class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-brandNavy hover:text-brandRed transition-colors">
+            <span>Is it free to request a referral through Refer It All?</span>
             <span class="faq-icon text-brandRed text-xl font-bold shrink-0">+</span>
           </button>
-          <div class="faq-content hidden px-6 pb-5 text-sm text-bodySlate leading-relaxed border-t border-slate-100 pt-3">
-            No. Submitting your request and getting matched with a specialist through Refer It All is completely free for individuals seeking help. Independent personal injury attorneys in our network typically work on a contingency-fee basis, meaning you pay no upfront legal fees unless they recover compensation on your behalf.
+          <div class="faq-content hidden px-6 pb-5 pt-3 text-sm text-slate-600 leading-relaxed border-t border-slate-100">
+            Yes. Submitting your request through Refer It All is completely free. Many independent personal injury attorneys in our network work on a contingency-fee basis, meaning no upfront legal fees.
           </div>
         </div>
 
-        <!-- FAQ 2 -->
         <div class="bg-white rounded-[6px] border border-slate-200 overflow-hidden shadow-sm">
-          <button type="button" class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg text-brandNavy hover:text-brandRed transition-colors">
+          <button type="button" class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-brandNavy hover:text-brandRed transition-colors">
             <span>Which U.S. states do you cover?</span>
             <span class="faq-icon text-brandRed text-xl font-bold shrink-0">+</span>
           </button>
-          <div class="faq-content hidden px-6 pb-5 text-sm text-bodySlate leading-relaxed border-t border-slate-100 pt-3">
-            Refer It All serves all 50 U.S. states and Washington, D.C. Whether your accident or service request occurred in Florida, New York, Texas, Georgia, California, Illinois, Tennessee, or any other state, we match you with independent professionals licensed or qualified in that jurisdiction.
+          <div class="faq-content hidden px-6 pb-5 pt-3 text-sm text-slate-600 leading-relaxed border-t border-slate-100">
+            We serve all 50 U.S. states and Washington, D.C. Simply select your state in the intake form above and we will connect you with trusted professionals licensed or qualified in your jurisdiction.
           </div>
         </div>
 
-        <!-- FAQ 3 -->
         <div class="bg-white rounded-[6px] border border-slate-200 overflow-hidden shadow-sm">
-          <button type="button" class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg text-brandNavy hover:text-brandRed transition-colors">
-            <span>What types of accidents and service requests do you handle?</span>
+          <button type="button" class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-brandNavy hover:text-brandRed transition-colors">
+            <span>What types of referrals do you provide?</span>
             <span class="faq-icon text-brandRed text-xl font-bold shrink-0">+</span>
           </button>
-          <div class="faq-content hidden px-6 pb-5 text-sm text-bodySlate leading-relaxed border-t border-slate-100 pt-3">
-            We assist individuals with traffic and auto accidents, commercial trucking collisions, slip and fall / premises injuries, workplace and construction accidents, post-accident medical care referrals, legal concerns, and general service requests.
+          <div class="faq-content hidden px-6 pb-5 pt-3 text-sm text-slate-600 leading-relaxed border-t border-slate-100">
+            We connect people with specialists for traffic accidents, commercial trucking collisions, slip &amp; fall / premises claims, workplace &amp; construction injuries, medical care referrals, legal concerns, and general service requests.
           </div>
         </div>
 
-        <!-- FAQ 4 -->
         <div class="bg-white rounded-[6px] border border-slate-200 overflow-hidden shadow-sm">
-          <button type="button" class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg text-brandNavy hover:text-brandRed transition-colors">
-            <span>How quickly will someone follow up after I submit the form?</span>
+          <button type="button" class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-brandNavy hover:text-brandRed transition-colors">
+            <span>How fast will someone follow up after I submit?</span>
             <span class="faq-icon text-brandRed text-xl font-bold shrink-0">+</span>
           </button>
-          <div class="faq-content hidden px-6 pb-5 text-sm text-bodySlate leading-relaxed border-t border-slate-100 pt-3">
-            Our intake desk reviews requests promptly during business hours (Monday – Friday, 8:00 AM – 6:00 PM) and monitors urgent online submissions 24/7. You will also receive an immediate Reference ID on screen so you can track your inquiry anytime.
+          <div class="faq-content hidden px-6 pb-5 pt-3 text-sm text-slate-600 leading-relaxed border-t border-slate-100">
+            Our team responds promptly Monday through Friday (8am – 6pm) and monitors urgent online requests around the clock so you get connected as quickly as possible.
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== 9. DEEP NAVY FOOTER & DISCLOSURE ==================== -->
-  <footer class="bg-brandNavy text-white pt-16 pb-12 border-t-4 border-brandRed">
+  <!-- ==================== 10. FOOTER ==================== -->
+  <footer class="bg-brandBlack text-white pt-16 pb-10 border-t-4 border-brandRed">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
       <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/15">
-        
-        <!-- Brand Column with White Pill Logo Lockup -->
+
         <div class="md:col-span-5 space-y-4">
           <a href="#home" class="inline-flex items-center gap-2.5 bg-white px-4 py-2 rounded-[6px] shadow-sm">
             <img
@@ -1172,18 +854,18 @@
             <div class="hidden flex items-center gap-2">
               <div class="w-9 h-9 shrink-0">
                 <svg viewBox="0 0 80 80" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-                  <circle cx="40" cy="40" r="35" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="1"/>
-                  <path d="M27 22 C31 15, 55 14, 58 28 C60 39, 49 44, 37 44 L56 64 L47 64 L31 44 L31 61 L26 61 L26 24 C26 23, 26.5 22.5, 27 22 Z M32 23 L32 39 C43 39, 51 36, 50 28 C49 21, 39 20, 32 23 Z" fill="#27376c"/>
+                  <circle cx="40" cy="40" r="35" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="1" />
+                  <path d="M27 22 C31 15, 55 14, 58 28 C60 39, 49 44, 37 44 L56 64 L47 64 L31 44 L31 61 L26 61 L26 24 C26 23, 26.5 22.5, 27 22 Z M32 23 L32 39 C43 39, 51 36, 50 28 C49 21, 39 20, 32 23 Z" fill="#27376c" />
                   <g fill="#ca242b" stroke="#ca242b">
-                    <circle cx="28.5" cy="24" r="2.2" stroke="none"/>
-                    <line x1="28.5" y1="25" x2="28.5" y2="57" stroke-width="2.2" stroke-linecap="round"/>
-                    <path d="M16 36 Q28.5 33 41 36" fill="none" stroke-width="1.8" stroke-linecap="round"/>
-                    <line x1="16" y1="36" x2="12" y2="48" stroke-width="1"/>
-                    <line x1="16" y1="36" x2="20" y2="48" stroke-width="1"/>
-                    <path d="M10.5 48 Q16 54 21.5 48 Z" stroke="none"/>
-                    <line x1="41" y1="36" x2="37" y2="45" stroke-width="1"/>
-                    <line x1="41" y1="36" x2="45" y2="45" stroke-width="1"/>
-                    <path d="M35.5 45 Q41 51 46.5 45 Z" stroke="none"/>
+                    <circle cx="28.5" cy="24" r="2.2" stroke="none" />
+                    <line x1="28.5" y1="25" x2="28.5" y2="57" stroke-width="2.2" stroke-linecap="round" />
+                    <path d="M16 36 Q28.5 33 41 36" fill="none" stroke-width="1.8" stroke-linecap="round" />
+                    <line x1="16" y1="36" x2="12" y2="48" stroke-width="1" />
+                    <line x1="16" y1="36" x2="20" y2="48" stroke-width="1" />
+                    <path d="M10.5 48 Q16 54 21.5 48 Z" stroke="none" />
+                    <line x1="41" y1="36" x2="37" y2="45" stroke-width="1" />
+                    <line x1="41" y1="36" x2="45" y2="45" stroke-width="1" />
+                    <path d="M35.5 45 Q41 51 46.5 45 Z" stroke="none" />
                   </g>
                 </svg>
               </div>
@@ -1198,408 +880,161 @@
           </p>
         </div>
 
-        <!-- Quick Navigation -->
         <div class="md:col-span-3 space-y-3">
           <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-white">Quick Links</h4>
           <ul class="space-y-2 text-sm text-slate-300">
             <li><a href="#home" class="hover:text-brandRed transition-colors">Home</a></li>
-            <li><a href="#about" class="hover:text-brandRed transition-colors">About &amp; Commitment</a></li>
+            <li><a href="#about" class="hover:text-brandRed transition-colors">About</a></li>
             <li><a href="#services" class="hover:text-brandRed transition-colors">Services</a></li>
-            <li><a href="#areas" class="hover:text-brandRed transition-colors">Service Areas (All 50 States)</a></li>
-            <li><a href="#team" class="hover:text-brandRed transition-colors">Know Our Experts</a></li>
+            <li><a href="#team" class="hover:text-brandRed transition-colors">Team</a></li>
             <li><a href="#contact" class="hover:text-brandRed transition-colors">Contact Us</a></li>
           </ul>
         </div>
 
-        <!-- Contact Details -->
         <div class="md:col-span-4 space-y-3">
-          <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-white">Contact &amp; Hours</h4>
+          <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-white">Contact Details</h4>
           <ul class="space-y-2.5 text-sm text-slate-300">
-            <li>
-              <strong class="text-white">Phone:</strong>
-              <a href="tel:+12399897094" class="hover:text-brandRed transition-colors ml-1">+1 239 989 7094</a>
-            </li>
-            <li>
-              <strong class="text-white">Email:</strong>
-              <a href="mailto:referitall247@gmail.com" class="hover:text-brandRed transition-colors ml-1">referitall247@gmail.com</a>
-            </li>
-            <li>
-              <strong class="text-white">Hours:</strong>
-              <span class="ml-1">Mon - Fri : 8am - 6pm</span>
-            </li>
-            <li>
-              <strong class="text-white">Coverage:</strong>
-              <span class="ml-1">All 50 States &amp; D.C. (FL, NY, TX, GA, CA, IL, TN &amp; Nationwide)</span>
-            </li>
+            <li><strong class="text-white">Email:</strong> <a href="mailto:referitall247@gmail.com" class="hover:text-brandRed transition-colors">referitall247@gmail.com</a></li>
+            <li><strong class="text-white">Phone:</strong> <a href="tel:+12399897094" class="hover:text-brandRed transition-colors">+1 239 989 7094</a></li>
+            <li><strong class="text-white">Hours:</strong> Mon - Fri : 8am - 6pm</li>
+            <li><strong class="text-white">Coverage:</strong> Nationwide — All 50 States &amp; D.C.</li>
           </ul>
         </div>
 
       </div>
 
-      <!-- Nationwide Legal & Referral Service Disclosure -->
-      <div class="pt-8 space-y-4">
-        <div class="p-4 rounded-[6px] bg-brandNavyDark/80 border border-white/10 text-xs text-slate-300 leading-relaxed">
-          <strong class="text-white">Nationwide Referral Service Disclosure:</strong> Refer It All is an independent nationwide referral and matching platform, <strong class="text-white">not a law firm or medical provider</strong>, and does not provide legal advice, legal representation, or medical care. Submitting an inquiry through this website does not create an attorney-client relationship. All legal, medical, and specialty services are provided independently by third-party professionals licensed or qualified in the relevant state jurisdiction. Contingency-fee terms and availability vary by state. Prior results do not guarantee a similar outcome.
-        </div>
-
-        <div class="flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-2">
-          <p>&copy; <span id="current-year">2026</span> Refer It All. All rights reserved.</p>
-          <p>Connecting People With Real Solutions &bull; Nationwide</p>
-        </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-2">
+        <p>&copy; <span id="current-year">2026</span> Refer It All. All rights reserved.</p>
+        <p>Refer It All is a referral platform, not a law firm or medical provider.</p>
       </div>
-
     </div>
   </footer>
 
-  <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+  <!-- ==================== JAVASCRIPT ==================== -->
   <script>
-    /**
-     * OPTIONAL WEBHOOK / FORMSPREE ENDPOINT
-     * Paste a Formspree or n8n webhook URL below to submit leads automatically
-     * in the background in addition to the instant Reference ID confirmation screen.
-     */
-    const WEBHOOK_ENDPOINT_URL = "";
-
-    document.addEventListener("DOMContentLoaded", () => {
-      const yearEl = document.getElementById("current-year");
+    document.addEventListener('DOMContentLoaded', () => {
+      const yearEl = document.getElementById('current-year');
       if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-      // 1. Mobile Navigation Toggle
-      const mobileMenuBtn = document.getElementById("mobile-menu-btn");
-      const mobileMenu = document.getElementById("mobile-menu");
-      const iconOpen = document.getElementById("menu-icon-open");
-      const iconClose = document.getElementById("menu-icon-close");
+      // Mobile Navigation Toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
 
       if (mobileMenuBtn && mobileMenu) {
-        mobileMenuBtn.addEventListener("click", () => {
-          const isHidden = mobileMenu.classList.contains("hidden");
-          mobileMenu.classList.toggle("hidden", !isHidden);
-          iconOpen.classList.toggle("hidden", isHidden);
-          iconClose.classList.toggle("hidden", !isHidden);
+        mobileMenuBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.contains('hidden');
+          mobileMenu.classList.toggle('hidden', !isHidden);
+          iconOpen.classList.toggle('hidden', isHidden);
+          iconClose.classList.toggle('hidden', !isHidden);
         });
 
-        document.querySelectorAll(".mobile-nav-link").forEach(link => {
-          link.addEventListener("click", () => {
-            mobileMenu.classList.add("hidden");
-            iconOpen.classList.remove("hidden");
-            iconClose.classList.add("hidden");
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            iconOpen.classList.remove('hidden');
+            iconClose.classList.add('hidden');
           });
         });
       }
 
-      // 2. Overlapping Service Cards -> Pre-Select Service Type & Smooth Scroll to Form
-      const serviceBtns = document.querySelectorAll(".service-select-btn");
-      const categorySelect = document.getElementById("caseCategory");
-      const contactSection = document.getElementById("contact");
+      // Service Card Click -> Pre-select Service Type & Scroll to Form
+      const categorySelect = document.getElementById('caseCategory');
+      const contactSection = document.getElementById('contact');
+      const intakeForm = document.getElementById('referral-intake-form');
+      const receiptBox = document.getElementById('confirmation-receipt');
 
-      serviceBtns.forEach(btn => {
-        btn.addEventListener("click", () => {
-          const selectedService = btn.getAttribute("data-service");
-          if (categorySelect && selectedService) {
-            categorySelect.value = selectedService;
-            categorySelect.classList.add("ring-2", "ring-brandRed", "border-brandRed");
-            setTimeout(() => {
-              categorySelect.classList.remove("ring-2", "ring-brandRed", "border-brandRed");
-            }, 1800);
+      document.querySelectorAll('.service-select-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const selected = btn.getAttribute('data-service');
+          if (categorySelect && selected) {
+            categorySelect.value = selected;
           }
-
-          const formEl = document.getElementById("referral-intake-form");
-          const receiptEl = document.getElementById("confirmation-receipt");
-          if (formEl && receiptEl && formEl.classList.contains("hidden")) {
-            receiptEl.classList.add("hidden");
-            formEl.classList.remove("hidden");
+          if (intakeForm && receiptBox && intakeForm.classList.contains('hidden')) {
+            receiptBox.classList.add('hidden');
+            intakeForm.classList.remove('hidden');
           }
-
-          contactSection?.scrollIntoView({ behavior: "smooth", block: "start" });
+          contactSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
       });
 
-      // 3. Nationwide 50-State + Washington, D.C. Directory
-      const US_STATES_DATA = [
-        { name: "Alabama", abbr: "AL", region: "South" },
-        { name: "Alaska", abbr: "AK", region: "West" },
-        { name: "Arizona", abbr: "AZ", region: "West" },
-        { name: "Arkansas", abbr: "AR", region: "South" },
-        { name: "California", abbr: "CA", region: "West" },
-        { name: "Colorado", abbr: "CO", region: "West" },
-        { name: "Connecticut", abbr: "CT", region: "Northeast" },
-        { name: "Delaware", abbr: "DE", region: "South" },
-        { name: "District of Columbia", abbr: "DC", region: "South" },
-        { name: "Florida", abbr: "FL", region: "South" },
-        { name: "Georgia", abbr: "GA", region: "South" },
-        { name: "Hawaii", abbr: "HI", region: "West" },
-        { name: "Idaho", abbr: "ID", region: "West" },
-        { name: "Illinois", abbr: "IL", region: "Midwest" },
-        { name: "Indiana", abbr: "IN", region: "Midwest" },
-        { name: "Iowa", abbr: "IA", region: "Midwest" },
-        { name: "Kansas", abbr: "KS", region: "Midwest" },
-        { name: "Kentucky", abbr: "KY", region: "South" },
-        { name: "Louisiana", abbr: "LA", region: "South" },
-        { name: "Maine", abbr: "ME", region: "Northeast" },
-        { name: "Maryland", abbr: "MD", region: "South" },
-        { name: "Massachusetts", abbr: "MA", region: "Northeast" },
-        { name: "Michigan", abbr: "MI", region: "Midwest" },
-        { name: "Minnesota", abbr: "MN", region: "Midwest" },
-        { name: "Mississippi", abbr: "MS", region: "South" },
-        { name: "Missouri", abbr: "MO", region: "Midwest" },
-        { name: "Montana", abbr: "MT", region: "West" },
-        { name: "Nebraska", abbr: "NE", region: "Midwest" },
-        { name: "Nevada", abbr: "NV", region: "West" },
-        { name: "New Hampshire", abbr: "NH", region: "Northeast" },
-        { name: "New Jersey", abbr: "NJ", region: "Northeast" },
-        { name: "New Mexico", abbr: "NM", region: "West" },
-        { name: "New York", abbr: "NY", region: "Northeast" },
-        { name: "North Carolina", abbr: "NC", region: "South" },
-        { name: "North Dakota", abbr: "ND", region: "Midwest" },
-        { name: "Ohio", abbr: "OH", region: "Midwest" },
-        { name: "Oklahoma", abbr: "OK", region: "South" },
-        { name: "Oregon", abbr: "OR", region: "West" },
-        { name: "Pennsylvania", abbr: "PA", region: "Northeast" },
-        { name: "Rhode Island", abbr: "RI", region: "Northeast" },
-        { name: "South Carolina", abbr: "SC", region: "South" },
-        { name: "South Dakota", abbr: "SD", region: "Midwest" },
-        { name: "Tennessee", abbr: "TN", region: "South" },
-        { name: "Texas", abbr: "TX", region: "South" },
-        { name: "Utah", abbr: "UT", region: "West" },
-        { name: "Vermont", abbr: "VT", region: "Northeast" },
-        { name: "Virginia", abbr: "VA", region: "South" },
-        { name: "Washington", abbr: "WA", region: "West" },
-        { name: "West Virginia", abbr: "WV", region: "South" },
-        { name: "Wisconsin", abbr: "WI", region: "Midwest" },
-        { name: "Wyoming", abbr: "WY", region: "West" }
-      ];
-
-      const stateGrid = document.getElementById("state-directory-grid");
-      const stateSearchInput = document.getElementById("state-search-input");
-      const stateNoResults = document.getElementById("state-no-results");
-      const stateSelectDropdown = document.getElementById("incidentState");
-      const regionTabBtns = document.querySelectorAll(".region-tab-btn");
-
-      let activeRegion = "ALL";
-
-      function renderStateDirectory() {
-        if (!stateGrid) return;
-        const query = (stateSearchInput?.value || "").trim().toLowerCase();
-
-        const filtered = US_STATES_DATA.filter(st => {
-          const matchesRegion = activeRegion === "ALL" || st.region === activeRegion;
-          const matchesQuery =
-            !query ||
-            st.name.toLowerCase().includes(query) ||
-            st.abbr.toLowerCase().includes(query);
-          return matchesRegion && matchesQuery;
-        });
-
-        stateGrid.innerHTML = "";
-        if (filtered.length === 0) {
-          stateNoResults?.classList.remove("hidden");
-          return;
-        }
-        stateNoResults?.classList.add("hidden");
-
-        filtered.forEach(st => {
-          const optionValue = `${st.name} (${st.abbr})`;
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "group flex items-center justify-between px-3 py-2.5 rounded-[5px] bg-surfaceGray hover:bg-brandNavy border border-slate-200 hover:border-brandNavy text-left transition-all focus:outline-none";
-          btn.innerHTML = `
-            <span class="text-xs sm:text-sm font-semibold text-brandNavy group-hover:text-white truncate pr-1">${st.name}</span>
-            <span class="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded-[3px] bg-white text-brandRed border border-slate-200 group-hover:bg-brandRed group-hover:text-white group-hover:border-brandRed shrink-0">${st.abbr}</span>
-          `;
-          btn.addEventListener("click", () => {
-            if (stateSelectDropdown) {
-              stateSelectDropdown.value = optionValue;
-              stateSelectDropdown.classList.add("ring-2", "ring-brandRed", "border-brandRed");
-              setTimeout(() => {
-                stateSelectDropdown.classList.remove("ring-2", "ring-brandRed", "border-brandRed");
-              }, 1800);
-            }
-            const formEl = document.getElementById("referral-intake-form");
-            const receiptEl = document.getElementById("confirmation-receipt");
-            if (formEl && receiptEl && formEl.classList.contains("hidden")) {
-              receiptEl.classList.add("hidden");
-              formEl.classList.remove("hidden");
-            }
-            contactSection?.scrollIntoView({ behavior: "smooth", block: "start" });
-          });
-          stateGrid.appendChild(btn);
-        });
-      }
-
-      regionTabBtns.forEach(tab => {
-        tab.addEventListener("click", () => {
-          activeRegion = tab.getAttribute("data-region") || "ALL";
-          regionTabBtns.forEach(t => {
-            t.classList.remove("bg-brandNavy", "text-white");
-            t.classList.add("bg-white", "text-brandNavy", "border", "border-slate-300");
-          });
-          tab.classList.remove("bg-white", "text-brandNavy", "border", "border-slate-300");
-          tab.classList.add("bg-brandNavy", "text-white");
-          renderStateDirectory();
-        });
-      });
-
-      if (stateGrid) {
-        renderStateDirectory();
-        stateSearchInput?.addEventListener("input", renderStateDirectory);
-      }
-
-      // 4. Intake Form Validation, Reference ID & Mailto Dispatch to referitall247@gmail.com
-      const intakeForm = document.getElementById("referral-intake-form");
-      const errorBox = document.getElementById("form-error-box");
-      const errorText = document.getElementById("form-error-text");
-      const receiptBox = document.getElementById("confirmation-receipt");
-      const submitBtn = document.getElementById("submit-btn");
-
-      let latestCaseSummaryText = "";
+      // Intake Form Submission & Mailto Receipt
+      const errorBox = document.getElementById('form-error-box');
+      const errorText = document.getElementById('form-error-text');
 
       if (intakeForm) {
-        intakeForm.addEventListener("submit", async (e) => {
+        intakeForm.addEventListener('submit', (e) => {
           e.preventDefault();
-          errorBox.classList.add("hidden");
+          errorBox.classList.add('hidden');
 
-          const fullName = document.getElementById("fullName").value.trim();
-          const phone = document.getElementById("phone").value.trim();
-          const email = document.getElementById("email").value.trim();
-          const incidentState = document.getElementById("incidentState").value;
-          const caseCategory = document.getElementById("caseCategory").value;
-          const incidentDate = document.getElementById("incidentDate").value;
-          const description = document.getElementById("description").value.trim();
-          const consentChecked = document.getElementById("consent").checked;
+          const fullName = document.getElementById('fullName').value.trim();
+          const phone = document.getElementById('phone').value.trim();
+          const email = document.getElementById('email').value.trim();
+          const incidentState = document.getElementById('incidentState').value;
+          const caseCategory = document.getElementById('caseCategory').value;
+          const description = document.getElementById('description').value.trim();
 
-          const missingFields = [];
-          if (!fullName) missingFields.push("Full Name");
-          if (!phone || phone.replace(/\D/g, "").length < 7) missingFields.push("Valid Phone Number");
-          if (!email || !email.includes("@")) missingFields.push("Valid Email Address");
-          if (!incidentState) missingFields.push("Incident / Service State");
-          if (!caseCategory) missingFields.push("Service / Case Type");
-          if (!incidentDate) missingFields.push("Incident / Request Date");
-          if (!description) missingFields.push("Brief Description");
-          if (!consentChecked) missingFields.push("Consent Checkbox");
+          const missing = [];
+          if (!fullName) missing.push('Full Name');
+          if (!phone) missing.push('Phone Number');
+          if (!email || !email.includes('@')) missing.push('Valid Email Address');
+          if (!incidentState) missing.push('State / Jurisdiction');
+          if (!caseCategory) missing.push('Service / Case Type');
+          if (!description) missing.push('Brief Description');
 
-          if (missingFields.length > 0) {
-            errorText.innerHTML = `<strong>Please complete the following required fields:</strong> ${missingFields.join(", ")}.`;
-            errorBox.classList.remove("hidden");
-            errorBox.scrollIntoView({ behavior: "smooth", block: "center" });
+          if (missing.length > 0) {
+            errorText.innerHTML = `<strong>Please complete:</strong> ${missing.join(', ')}.`;
+            errorBox.classList.remove('hidden');
             return;
           }
 
-          const randomCode = Math.floor(100000 + Math.random() * 900000);
-          const refId = `RIA-${randomCode}`;
+          const refId = `RIA-${Math.floor(100000 + Math.random() * 900000)}`;
+          document.getElementById('receipt-ref-id').textContent = refId;
+          document.getElementById('receipt-name').textContent = fullName;
+          document.getElementById('summary-ref').textContent = refId;
+          document.getElementById('summary-state').textContent = incidentState;
+          document.getElementById('summary-category').textContent = caseCategory;
 
-          latestCaseSummaryText = [
-            `REFER IT ALL — NATIONWIDE REFERRAL INTAKE`,
+          const body = [
+            `REFER IT ALL — REFERRAL REQUEST`,
             `Reference ID: ${refId}`,
-            `----------------------------------------`,
-            `Full Name: ${fullName}`,
-            `Phone Number: ${phone}`,
-            `Email Address: ${email}`,
-            `State: ${incidentState}`,
+            `Name: ${fullName}`,
+            `Phone: ${phone}`,
+            `Email: ${email}`,
+            `State / Jurisdiction: ${incidentState}`,
             `Service / Case Type: ${caseCategory}`,
-            `Incident / Request Date: ${incidentDate}`,
-            `----------------------------------------`,
-            `Brief Description:`,
-            `${description}`
-          ].join("\n");
+            `Description: ${description}`
+          ].join('\n');
 
-          let webhookSuccess = false;
-          if (WEBHOOK_ENDPOINT_URL && WEBHOOK_ENDPOINT_URL.startsWith("http")) {
-            const originalHtml = submitBtn.innerHTML;
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = `<span>Routing Your Request...</span>`;
-            try {
-              const res = await fetch(WEBHOOK_ENDPOINT_URL, {
-                method: "POST",
-                headers: { "Content-Type": "application/json", "Accept": "application/json" },
-                body: JSON.stringify({
-                  referenceId: refId,
-                  fullName,
-                  phone,
-                  email,
-                  incidentState,
-                  caseCategory,
-                  incidentDate,
-                  description
-                })
-              });
-              if (res.ok) webhookSuccess = true;
-            } catch (err) {
-              console.warn("Webhook fallback triggered:", err);
-            } finally {
-              submitBtn.disabled = false;
-              submitBtn.innerHTML = originalHtml;
-            }
-          }
-
-          document.getElementById("receipt-ref-id").textContent = refId;
-          document.getElementById("receipt-name").textContent = fullName;
-          document.getElementById("summary-ref").textContent = refId;
-          document.getElementById("summary-state").textContent = incidentState;
-          document.getElementById("summary-category").textContent = caseCategory;
-          document.getElementById("summary-date").textContent = incidentDate;
-
-          const receiptStatusMsg = document.getElementById("receipt-status-msg");
-          if (webhookSuccess) {
-            receiptStatusMsg.innerHTML = `Thank you, <strong class="text-brandNavy">${fullName}</strong>. Your inquiry for <strong class="text-brandRed">${incidentState}</strong> has been routed to our team. You can also send an email copy below.`;
-          } else {
-            receiptStatusMsg.innerHTML = `Thank you, <strong class="text-brandNavy">${fullName}</strong>. Click <strong class="text-brandRed">1-Click Send via Email</strong> below to send your summary directly to <strong class="text-brandNavy">referitall247@gmail.com</strong>.`;
-          }
-
-          const mailSubject = encodeURIComponent(`[${refId}] Refer It All Intake — ${caseCategory} (${incidentState})`);
-          const mailBody = encodeURIComponent(latestCaseSummaryText);
-          const mailtoBtn = document.getElementById("mailto-dispatch-btn");
+          const mailtoBtn = document.getElementById('mailto-dispatch-btn');
           if (mailtoBtn) {
-            mailtoBtn.href = `mailto:referitall247@gmail.com?subject=${mailSubject}&body=${mailBody}`;
+            mailtoBtn.href = `mailto:referitall247@gmail.com?subject=${encodeURIComponent(`[${refId}] ${caseCategory} - ${incidentState}`)}&body=${encodeURIComponent(body)}`;
           }
 
-          intakeForm.classList.add("hidden");
-          receiptBox.classList.remove("hidden");
-          receiptBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        });
-      }
-
-      // Copy Summary Button
-      const copyBtn = document.getElementById("copy-receipt-btn");
-      const copyLabel = document.getElementById("copy-receipt-label");
-      if (copyBtn && copyLabel) {
-        copyBtn.addEventListener("click", () => {
-          const tempTextarea = document.createElement("textarea");
-          tempTextarea.value = latestCaseSummaryText;
-          tempTextarea.style.position = "fixed";
-          tempTextarea.style.opacity = "0";
-          document.body.appendChild(tempTextarea);
-          tempTextarea.select();
-          try {
-            document.execCommand("copy");
-            copyLabel.textContent = "Copied to Clipboard!";
-            setTimeout(() => {
-              copyLabel.textContent = "Copy Case Summary";
-            }, 2500);
-          } catch (err) {
-            copyLabel.textContent = "Select & Copy Above";
-          }
-          document.body.removeChild(tempTextarea);
+          intakeForm.classList.add('hidden');
+          receiptBox.classList.remove('hidden');
         });
       }
 
       // Reset Form Button
-      const resetBtn = document.getElementById("reset-form-btn");
+      const resetBtn = document.getElementById('reset-form-btn');
       if (resetBtn && intakeForm && receiptBox) {
-        resetBtn.addEventListener("click", () => {
+        resetBtn.addEventListener('click', () => {
           intakeForm.reset();
-          receiptBox.classList.add("hidden");
-          intakeForm.classList.remove("hidden");
+          receiptBox.classList.add('hidden');
+          intakeForm.classList.remove('hidden');
         });
       }
 
-      // 5. FAQ Accordion Toggle
-      document.querySelectorAll(".faq-toggle").forEach(btn => {
-        btn.addEventListener("click", () => {
+      // FAQ Accordion
+      document.querySelectorAll('.faq-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
           const content = btn.nextElementSibling;
-          const icon = btn.querySelector(".faq-icon");
-          const isOpen = !content.classList.contains("hidden");
-          content.classList.toggle("hidden", isOpen);
-          if (icon) icon.textContent = isOpen ? "+" : "−";
+          const icon = btn.querySelector('.faq-icon');
+          const isOpen = !content.classList.contains('hidden');
+          content.classList.toggle('hidden', isOpen);
+          if (icon) icon.textContent = isOpen ? '+' : '−';
         });
       });
     });
